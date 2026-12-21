@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Myelinate brand concept</title>
+  <desc id="description">A geometric neural pathway with segmented myelin around a central axon.</desc>
+  <g fill="#292d33">
+    <path d="M7 9h9v46H7zM48 9h9v46h-9z"/>
+    <path d="M16 9h32v8H16zM16 47h32v8H16z"/>
+  </g>
+  <path d="M32 17v30" fill="none" stroke="#315c9b" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#292d33">
+    <rect x="24" y="18" width="16" height="8" rx="2"/>
+    <rect x="24" y="28" width="16" height="8" rx="2"/>
+    <rect x="24" y="38" width="16" height="8" rx="2"/>
+  </g>
+</svg>

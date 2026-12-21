@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fb">
+  
+  <meta name="description" content="逻辑与证明 断言 数学是一场逻辑游戏：从一些自明的 公理 （axioms）出发，利用 推理规则 推出更多 真断言 。 在这场游戏中，我们使用称为 断言 （sentences） 的句子，它们要么为真，要…">
+  <meta property="og:title" content="CMD001: 集论基础 · graymatter">
+  <meta property="og:type" content="article">
+  <meta property="og:description" content="逻辑与证明 断言 数学是一场逻辑游戏：从一些自明的 公理 （axioms）出发，利用 推理规则 推出更多 真断言 。 在这场游戏中，我们使用称为 断言 （sentences） 的句子，它们要么为真，要…">
+  <meta name="twitter:card" content="summary">
+  <title data-page-title="CMD001: 集论基础">CMD001: 集论基础 · 灰质</title>
+  <link rel="icon" href="/graymatter/assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/graymatter/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/graymatter/assets/site.webmanifest">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=55ce98da32d2">
+  <script src="/graymatter/assets/js/site.js?v=89915c7d7fb4" defer></script>
+  
+  
+  <script type="text/x-mathjax-config">
+    MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']], processEscapes: true}});
+  </script>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML"></script>
+  
+</head>
+<body id="top" class="">
+  <a class="skip-link" href="#main-content">跳至正文</a>
+<header class="site-header">
+  <div class="header-content shell">
+    <a class="site-title" href="/graymatter/"><img class="site-brand-icon" src="/graymatter/assets/icons/brand.svg" alt=""><span>灰质</span></a>
+    <nav class="nav-links desktop-nav" aria-label="主导航">
+      
+<a href="/graymatter/hippocampus/" title="文章索引" aria-label="海马体：文章索引"><strong>海马体</strong></a>
+
+<a href="/graymatter/inaturalist/" title="自然观察" aria-label="视皮层：自然观察"><strong>视皮层</strong></a>
+
+<a href="/graymatter/about/" title="关于我" aria-label="前额叶：关于我"><strong>前额叶</strong></a>
+
+<a href="/graymatter/clinical-tools/" title="临床工具" aria-label="下丘脑：临床工具"><strong>下丘脑</strong></a>
+
+    </nav>
+    <details class="site-menu">
+      <summary class="menu-toggle" aria-label="打开或关闭导航"><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">导航</span></summary>
+      <div class="menu-panel" role="dialog" aria-modal="true" aria-label="移动导航">
+        <button class="menu-close" type="button" aria-label="关闭导航"><span aria-hidden="true">×</span><span>关闭</span></button>
+        <section class="mobile-site-map" aria-labelledby="mobile-site-map-title">
+          <h2 class="menu-section-label" id="mobile-site-map-title">全站</h2>
+          <nav class="nav-links" aria-label="主导航">
+            
+<a href="/graymatter/hippocampus/" title="文章索引" aria-label="海马体：文章索引"><strong>海马体</strong></a>
+
+<a href="/graymatter/inaturalist/" title="自然观察" aria-label="视皮层：自然观察"><strong>视皮层</strong></a>
+
+<a href="/graymatter/about/" title="关于我" aria-label="前额叶：关于我"><strong>前额叶</strong></a>
+
+<a href="/graymatter/clinical-tools/" title="临床工具" aria-label="下丘脑：临床工具"><strong>下丘脑</strong></a>
+
+          </nav>
+        </section>
+        
+        <div class="mobile-post-tools">
+          <h2 class="menu-section-label">本页</h2>
+          <nav class="breadcrumb mobile-post-breadcrumb" aria-label="面包屑">
+            <a href="/graymatter/">首页</a><span>/</span>
+            <a href="/graymatter/hippocampus/">文章归档</a><span>/</span>
+            <span>2019-11-20</span>
+          </nav>
+          <fieldset class="sidebar-section mobile-post-stats"><legend>文章概览</legend><dl class="post-stats">
+  <div><dt>可见字符</dt><dd>30,426</dd></div>
+  <div class="post-stat-pages"><dt>总页数</dt><dd><select class="side-page-jump" aria-label="&#24403;&#21069;&#31532;1&#39029;&#65292;&#20849;3&#39029;&#65292;&#36339;&#36716;&#25991;&#31456;&#39029;" onchange="if (this.value) location.href = this.value">
+    
+    <option value="/graymatter/hippocampus/9562458a/index.html" selected>&#31532;1&#39029;</option>
+    
+    <option value="/graymatter/hippocampus/9562458a/2.html">&#31532;2&#39029;</option>
+    
+    <option value="/graymatter/hippocampus/9562458a/3.html">&#31532;3&#39029;</option>
+    
+  </select><span class="pagination-total">&#65292;&#20849;3&#39029;</span></dd></div>
+  <div><dt>阅读时间</dt><dd>约 61 分钟</dd></div>
+</dl></fieldset>
+          <h2>文章目录</h2>
+          
+<nav class="toc" aria-label="文章目录">
+  <ul>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1">逻辑与证明</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-1">断言</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-2">谓词与量词</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-3">推理规则</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2">集论的公理基础</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2-h2-1">集与元素</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2-h2-2">部分 ZFC 公理</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3">关系与函数</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-1">基本定义</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-2">等价关系</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-3">排序关系</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4">自然数 $\mathbb{N}$</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-1">Peano 算数公理</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-2">构建自然数</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-3">数学归纳法与递归定义</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-4">$\mathbb{N}$ 的代数结构</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-5">$\mathbb{N}$ 上的序关系</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-6">有限和无限</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5">附录</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5-h2-1">集合代数的常见规律</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5-h2-2">函数复合集合代数的运算规律</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-6">参考文献</a>
+      
+    </li>
+    
+  </ul>
+</nav>
+        </div>
+        
+      </div>
+    </details>
+  </div>
+</header>
+  
+<div class="reading-progress" aria-hidden="true"></div>
+<main class="post-main shell" id="main-content">
+  <div class="reading-layout">
+    <aside class="page-rail" aria-label="文章信息与目录">
+      <fieldset class="sidebar-section">
+        <legend>文章概览</legend>
+        <dl class="post-stats">
+  <div><dt>可见字符</dt><dd>30,426</dd></div>
+  <div class="post-stat-pages"><dt>总页数</dt><dd><select class="side-page-jump" aria-label="&#24403;&#21069;&#31532;1&#39029;&#65292;&#20849;3&#39029;&#65292;&#36339;&#36716;&#25991;&#31456;&#39029;" onchange="if (this.value) location.href = this.value">
+    
+    <option value="/graymatter/hippocampus/9562458a/index.html" selected>&#31532;1&#39029;</option>
+    
+    <option value="/graymatter/hippocampus/9562458a/2.html">&#31532;2&#39029;</option>
+    
+    <option value="/graymatter/hippocampus/9562458a/3.html">&#31532;3&#39029;</option>
+    
+  </select><span class="pagination-total">&#65292;&#20849;3&#39029;</span></dd></div>
+  <div><dt>阅读时间</dt><dd>约 61 分钟</dd></div>
+</dl>
+      </fieldset>
+      
+      <fieldset class="sidebar-section post-sidebar-toc">
+        <legend>本篇目录</legend>
+        
+<nav class="toc" aria-label="文章目录">
+  <ul>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1">逻辑与证明</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-1">断言</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-2">谓词与量词</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/index.html#9562458a-h1-1-h2-3">推理规则</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2">集论的公理基础</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2-h2-1">集与元素</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-2-h2-2">部分 ZFC 公理</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3">关系与函数</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-1">基本定义</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-2">等价关系</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-3-h2-3">排序关系</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4">自然数 $\mathbb{N}$</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-1">Peano 算数公理</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-2">构建自然数</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-3">数学归纳法与递归定义</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-4">$\mathbb{N}$ 的代数结构</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-5">$\mathbb{N}$ 上的序关系</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/2.html#9562458a-h1-4-h2-6">有限和无限</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5">附录</a>
+      
+      <ul>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5-h2-1">集合代数的常见规律</a></li>
+        
+        <li><a href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-5-h2-2">函数复合集合代数的运算规律</a></li>
+        
+      </ul>
+      
+    </li>
+    
+    <li>
+      <a class="toc-chapter" href="/graymatter/hippocampus/9562458a/3.html#9562458a-h1-6">参考文献</a>
+      
+    </li>
+    
+  </ul>
+</nav>
+      </fieldset>
+      
+    </aside>
+
+    <header class="page-heading post-heading">
+      <nav class="eyebrow breadcrumb post-breadcrumb" aria-label="&#38754;&#21253;&#23633;">
+        <a href="/graymatter/">&#39318;&#39029;</a><span>/</span>
+        <a href="/graymatter/hippocampus/">&#28023;&#39532;&#20307;</a>
+      </nav>
+      <p class="post-title" id="post-title">CMD001: 集论基础</p>
+      <div class="page-meta post-meta">
+        <span class="post-meta-date" aria-label="创建日期">
+          <span class="ui-icon meta-icon" style="--icon: url('/graymatter/assets/icons/calendar-created.svg')" aria-hidden="true"></span>
+          <time datetime="2019-11-20">2019-11-20</time>
+        </span>
+        
+        
+        <span class="post-meta-page">&#31532;1 / 3 &#39029;</span>
+        
+        
+        <span class="tags">
+          <a class="category-tag tag-pill" href="/graymatter/hippocampus/?topic=8006e649">CADMUS</a>
+        </span>
+        
+      </div>
+    </header>
+
+    <article class="prose numbered" style="--h1-start: 0;" id="post-body">
+      <h1 id="9562458a-h1-1">逻辑与证明</h1>
+<h2 id="9562458a-h1-1-h2-1">断言</h2>
+<p>数学是一场逻辑游戏：从一些自明的 <strong>公理</strong>（axioms）出发，利用 <strong>推理规则</strong> 推出更多 <strong>真断言</strong>。</p>
+<p>在这场游戏中，我们使用称为 <strong>断言</strong>（sentences） 的句子，它们要么为真，要么为假。可用 $P$、$Q$ 等字母表示。</p>
+<p>我们也可以通过逻辑连接词组合断言，例如：</p>
+<ul>
+<li>$P \vee Q$ 表示 “$P$ 或 $Q$”</li>
+<li>$P \wedge Q$ 表示 “$P$ 且 $Q$”</li>
+<li>$\neg P$ 表示 “非 $P$”</li>
+<li>$P \to Q$ 表示 “如果 $P$，那么 $Q$”</li>
+<li>$P \leftrightarrow Q$ 表示 “$P$ 当且仅当 $Q$”</li>
+</ul>
+<blockquote>
+<p>注意：$P \to Q$ 不是因果关系，只是逻辑表达，等价于 $\neg P \vee Q$。</p>
+</blockquote>
+<h2 id="9562458a-h1-1-h2-2">谓词与量词</h2>
+<p>含变量的断言称为 <strong>谓词</strong>，例如 $P(x)$ 表示 “$x$ 是江苏省省会”。</p>
+<ul>
+<li>$P(\text{南京})$ 为真</li>
+<li>$P(\text{无锡})$ 为假</li>
+</ul>
+<p>谓词必须配合 <strong>量词（quantifier）</strong> 使用：</p>
+<h3>两种量词：</h3>
+<ol>
+<li><strong>全称量词</strong>：$\forall x : P(x)$  表示“对所有 $x$，$P(x)$ 成立”。</li>
+<li><strong>存在量词</strong>：$\exists x : P(x)$  表示“存在某个 $x$，使得 $P(x)$ 成立”。</li>
+</ol>
+<blockquote>
+<p>量词顺序很重要：
+“每人都有喜欢的食物” ≠ “有食物人人都喜欢”</p>
+</blockquote>
+<p>如果量词作用的范围中没有对象满足条件，则谓词为 <strong>空真</strong>（vacuously true）。</p>
+<h2 id="9562458a-h1-1-h2-3">推理规则</h2>
+<p>我们游戏的目标是通过推理规则，从简单的真断言推出更复杂的真断言。</p>
+<p>若从 $P$ 推出 $Q$，写作：$P \Rightarrow Q$
+若 $P \Rightarrow Q$ 且 $Q \Rightarrow P$，写作：$P \Leftrightarrow Q$</p>
+<blockquote>
+<p>注：
+- $\to$, $\leftrightarrow$ 是构造断言的连接符
+- $\Rightarrow$, $\Leftrightarrow$ 表示“能推出”的逻辑关系</p>
+</blockquote>
+<h3>推理规则（附例子）</h3>
+<ol>
+<li>
+<p>$\forall x: P(x) \Leftrightarrow \neg(\exists x: \neg P(x))$. “所有人都聪明” ⇔ “不存在不聪明的人”</p>
+</li>
+<li>
+<p>$P \Leftrightarrow \neg(\neg P)$. 双重否定等于肯定</p>
+</li>
+<li>
+<p>$P, Q \Leftrightarrow P \wedge Q$. “大象有耳朵和鼻子” ⇔ 同时满足两个条件</p>
+</li>
+<li>
+<p>$P \wedge Q \Leftrightarrow Q \wedge P$. 与的顺序不影响结果</p>
+</li>
+<li>
+<p>$P \Rightarrow P \vee Q$. “下雨” ⇒ “下雨或星期三”</p>
+</li>
+<li>
+<p>$P \vee Q \Leftrightarrow Q \vee P$. 或的顺序不影响含义</p>
+</li>
+<li>
+<p>$\neg P \wedge (P \vee Q) \Rightarrow Q$. 饼干不是饮料，且“奶茶或饼干是饮料” ⇒ 奶茶是饮料</p>
+</li>
+<li>
+<p>$Q \Rightarrow P \to Q$, $\neg P \Rightarrow P \to Q$. 如果 $Q$ 为真，则“若 $P$ 则 $Q$”也为真。反之亦然。</p>
+</li>
+<li>
+<p>$P \wedge (P \to Q) \Rightarrow Q$. <strong>Modus Ponens</strong>：已知前提和蕴含 ⇒ 推出结论</p>
+</li>
+<li>
+<p>$\neg Q \wedge (P \to Q) \Rightarrow \neg P$. <strong>Modus Tollens</strong>：结论为假 ⇒ 前提不成立</p>
+</li>
+<li>
+<p>$(P \Rightarrow Q) \Leftrightarrow (P \to Q)$. 可从 $P$ 推出 $Q$ ⇒ 可写成 $P \to Q$</p>
+</li>
+<li>
+<p>$P \to Q$, $Q \to P$ $\Leftrightarrow P \leftrightarrow Q$. 双向蕴含即当且仅当</p>
+</li>
+</ol>
+<p>逻辑表达式中，括号表示优先组合顺序，嵌套越深，越先运算。
+例：$(P \vee Q) \wedge W$ ≠ $P \vee (Q \wedge W)$</p>
+<p>未加括号时，默认从右往左组合。</p>
+<p>推导的结果称为 <strong>定理（theorem）</strong>．同时，我们也通过 <strong>定义（definition）</strong>的方式来简化我们的表达．定义只不过是语言上的简化，它们不需要证明.</p>
+<p>我们不打算在这一节中发展数理逻辑（mathematical logic）中的任何结论，因此非正式地将逻辑作为一场“游戏”来讨论．现代的数理逻辑需要集合论为基础：函数、关系都是数理逻辑重要的部分，但是它们的严格定义只出自集论，然而集合论本身也需要逻辑的形式来严谨地定义．为了避免先有鸡还是先有蛋的问题，我们需要先像游戏一样地进行逻辑演练，在形成了一个公理系统（集合论）之后，再利用其中的工具来严谨地 “模拟” 我们走过的逻辑过程，从而反过来证明，我们的游戏中的不存在矛盾或者存在无法利用推理规则达到的真断言，而这才是数理逻辑登场的时候.</p>
+<p>用电脑科学做一个比方：如果将数学比作一种程序语言，将我们的游戏比作它的编译器，那么发展数理逻辑就是用编程语言写它自己的编译器的自举（bootstrapping）的过程.</p>
+<p>在这场游戏开始之前，我们需要接受一套被称为 <strong>Zermelo-Fraenkel 集合论</strong> 的公理系统。它包含：</p>
+<ul>
+<li>7 条基础公理：<strong>外延、正规、配对、并集、幂集、无穷、选择公理</strong></li>
+<li>2 条公理模式：<strong>分类公理模式、置换公理模式</strong>（“公理模式”的含义会在后文解释）</li>
+</ul>
+<p>ZFC 是德国数学家 Ernst Zermelo 和 Abraham Fraenkel 在发现 Cantor 的朴素集合论存在问题后总结提出的：</p>
+<ul>
+<li>Zermelo 在 <a href="#zermelo1908">1908</a> 和 <a href="#zermelo1930">1930</a> 年提出了 7 条基础公理和分类公理模式</li>
+<li>Fraenkel 在 <a href="#fraenkel1922">1922</a> 年补充了置换公理模式</li>
+</ul>
+<p>这并不是唯一的集合论公理系统：类似的还有 NBG 系统和 W．V．Quine 的新基础（New Foundation，NF）系统．因 ZFC 的普适性，ZFC 是 CADMUS 选定的集论基础.</p>
+<p>如果我们把 ZFC 的公理当作真断言，那就可以在这个逻辑游戏中推出几乎所有我们关心的数学知识。在接下来的章节里，我们会逐步引入 ZFC 的各条公理，构建出整个数学宇宙。至于选择公理和置换公理，目前暂时用不到，留待后面再讲。</p>
+
+    </article>
+  </div>
+
+  
+  <div class="post-pagination-bar">
+
+<nav class="post-pagination" aria-label="&#25991;&#31456;&#20998;&#39029;">
+  <div class="pagination-links">
+    <span class="nav-arrow is-disabled" aria-hidden="true"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-left.svg')" aria-hidden="true"></span></span>
+    <select class="page-jump" onchange="if (this.value) location.href = this.value" aria-label="&#24403;&#21069;&#31532;1&#39029;&#65292;&#20849;3&#39029;&#65292;&#36339;&#36716;&#25991;&#31456;&#39029;">
+      
+      <option value="/graymatter/hippocampus/9562458a/index.html" selected>&#31532;1&#39029;</option>
+      
+      <option value="/graymatter/hippocampus/9562458a/2.html">&#31532;2&#39029;</option>
+      
+      <option value="/graymatter/hippocampus/9562458a/3.html">&#31532;3&#39029;</option>
+      
+    </select>
+    <span class="pagination-total">&#65292;&#20849;3&#39029;</span>
+    <a class="nav-arrow" href="/graymatter/hippocampus/9562458a/2.html" aria-label="&#19979;&#19968;&#39029;" title="&#19979;&#19968;&#39029;"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-right.svg')" aria-hidden="true"></span></a>
+  </div>
+</nav></div>
+  
+
+  <nav class="post-neighbor-nav" aria-label="相邻文章">
+    
+    <a class="post-neighbor-link interactive-card is-previous" href="/graymatter/hippocampus/badffb31">
+      <span class="post-neighbor-direction">前一篇</span>
+      <strong>华府樱记</strong>
+      <span class="post-neighbor-arrow" aria-hidden="true"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-right.svg')"></span></span>
+    </a>
+    
+    
+    <a class="post-neighbor-link interactive-card is-next" href="/graymatter/hippocampus/4f7aef9c">
+      <span class="post-neighbor-direction">后一篇</span>
+      <strong>SARS-Cov-2 科学信息汇总</strong>
+      <span class="post-neighbor-arrow" aria-hidden="true"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-left.svg')"></span></span>
+    </a>
+    
+  </nav>
+
+  <dialog class="image-viewer" aria-label="图片查看器">
+    <div class="image-viewer-shell">
+      <div class="image-viewer-toolbar">
+        <span data-image-position aria-live="polite"></span>
+        <button type="button" data-image-close aria-label="关闭图片查看器">×</button>
+      </div>
+      <div class="image-viewer-stage" data-image-stage>
+        <img class="image-viewer-image" data-image-viewer-image alt="">
+        <button class="image-viewer-nav is-previous" type="button" data-image-prev aria-label="上一张图片">‹</button>
+        <button class="image-viewer-nav is-next" type="button" data-image-next aria-label="下一张图片">›</button>
+      </div>
+      <div class="image-viewer-controls" aria-label="图片缩放控制">
+        <button type="button" data-image-zoom-out aria-label="缩小">−</button>
+        <output data-image-zoom-value>100%</output>
+        <button type="button" data-image-zoom-in aria-label="放大">+</button>
+        <button type="button" data-image-reset>适合屏幕</button>
+      </div>
+    </div>
+  </dialog>
+</main>
+
+  <footer class="site-footer" id="page-end">
+  <div class="footer-main shell">
+    <div class="footer-signature">
+      <a href="/graymatter/" class="footer-mark" aria-label="灰质首页">灰质</a>
+      <div class="footer-author">
+        <a href="https://github.com/LykosEremos">LykosEremos ↗</a>
+        <span class="copyright">© 2010–2026 · GRAYMATTER</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
