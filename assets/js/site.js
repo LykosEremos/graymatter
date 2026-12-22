@@ -8,9 +8,13 @@
     root.dataset.landingTheme = dark ? 'dark' : 'light';
     themeToggles.forEach(toggle => {
       toggle.setAttribute('aria-checked', String(dark));
-      toggle.title = dark ? '\u5f53\u524d\uff1a\u591c\u95f4\uff0c\u5207\u6362\u5230\u65e5\u95f4' : '\u5f53\u524d\uff1a\u65e5\u95f4\uff0c\u5207\u6362\u5230\u591c\u95f4';
-      const label = toggle.querySelector('[data-theme-label]');
-      if (label) label.textContent = dark ? '澶滈棿' : '鏃ラ棿';
+      const current = dark ? '\u591c\u95f4' : '\u65e5\u95f4';
+      const next = dark ? '\u65e5\u95f4' : '\u591c\u95f4';
+      toggle.title = `\u5f53\u524d${current}\u6a21\u5f0f\uff0c\u5207\u6362\u5230${next}\u6a21\u5f0f`;
+      toggle.setAttribute('aria-label', toggle.title);
+      const icon = toggle.querySelector('[data-theme-icon]');
+      const iconBase = toggle.dataset.iconBase || '';
+      icon?.style.setProperty('--icon', `url(\"${iconBase}/${dark ? 'moon' : 'sun'}.svg\")`);
     });
     if (themeColor) themeColor.content = dark ? '#11161d' : '#ffffff';
     if (persist) {
@@ -806,7 +810,7 @@
       const folds = [];
       const minimumPostGap = 80;
       const pixelsPerDay = 2;
-      const monthTickGap = 16;
+      const monthTickGap = 24;
       const rowDates = rows.map(row => Date.parse(`${row.date}T00:00:00Z`));
       const originDate = new Date(`${postsByDate[0].date}T00:00:00Z`);
       const originYear = originDate.getUTCFullYear();
@@ -901,7 +905,8 @@
         item.style.top = `${tickY}px`;
         const dot = make('span', 'timeline-dot');
         dot.setAttribute('aria-hidden', 'true');
-        item.append(dot);
+        const count = make('span', 'timeline-fold-count', `${yearPosts.length} \u7bc7`);
+        item.append(dot, count);
         list.append(item);
       }
       rows.forEach((row, index) => {
