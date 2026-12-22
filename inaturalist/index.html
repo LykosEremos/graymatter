@@ -21,10 +21,14 @@
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.3.1/files/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.1/files/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=e3b477b316c7">
-  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=301991a8bd0b">
-  <script src="/graymatter/assets/js/archive-facets.js?v=eeebe12f48b3" defer></script>
-  <script src="/graymatter/assets/js/site.js?v=0946b9983f07" defer></script>
+  <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=d20cf3121a41">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=87b1d14d7afb">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js" defer></script>
+  
+  <script src="/graymatter/assets/js/archive-facets.js?v=d2352c28142e" defer></script>
+  <script src="/graymatter/assets/js/site.js?v=33f650af61a8" defer></script>
   
   
 </head>
@@ -63,6 +67,10 @@
 
           </nav>
         </section>
+        <nav class="menu-page-jumps" aria-label="页面快速跳转">
+          <a class="rail-top-link icon-text" href="#main-content" aria-label="回到页面顶部" title="回到页面顶部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-up.svg')" aria-hidden="true"></span><span>回到顶部</span></a>
+          <a class="rail-top-link icon-text" href="#page-end" aria-label="跳转到页面底部" title="跳转到页面底部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-down.svg')" aria-hidden="true"></span><span>跳到底部</span></a>
+        </nav>
       </div>
     </details>
   </div>
@@ -92,9 +100,13 @@
       
       <figure class="inat-map-section inat-sidebar-map" aria-labelledby="inat-map-title">
         <figcaption><span id="inat-map-title">观察足迹</span><small>最近 100 条公开地点</small></figcaption>
-        <div class="inat-map" data-inat-map data-inat-user="gobyhunter" role="img" aria-label="显示最近 100 条 iNaturalist 观察地点的地图"><p class="inat-status" data-inat-map-status role="status">正在加载观察地点…</p></div>
+        <div class="inat-map" data-inat-map data-inat-user="gobyhunter" role="region" aria-label="显示最近 100 条 iNaturalist 观察地点的地图"><p class="inat-status" data-inat-map-status role="status">正在加载观察地点…</p></div>
         <p class="inat-map-note"><a href="https://www.inaturalist.org/observations?user_id=gobyhunter&amp;view=map" target="_blank" rel="noopener noreferrer">在 iNaturalist 查看地图</a></p>
       </figure>
+      <nav class="rail-page-jumps" aria-label="页面快速跳转">
+  <a class="rail-top-link icon-text" href="#main-content" aria-label="回到页面顶部" title="回到页面顶部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-up.svg')" aria-hidden="true"></span><span>回到顶部</span></a>
+  <a class="rail-top-link icon-text" href="#page-end" aria-label="跳转到页面底部" title="跳转到页面底部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-down.svg')" aria-hidden="true"></span><span>跳到底部</span></a>
+</nav>
     </aside>
     <section class="page-primary inat-primary inat-observations" aria-labelledby="inat-gallery-title">
       <div class="section-heading"><div class="inat-gallery-heading"><h1 id="inat-gallery-title">近期研究级观察</h1><small class="inat-gallery-count" data-inat-gallery-count hidden></small></div><a class="icon-text" href="https://www.inaturalist.org/observations?user_id=gobyhunter&amp;quality_grade=research" target="_blank" rel="noopener noreferrer">查看全部 <span class="ui-icon external-link-icon" style="--icon: url('/graymatter/assets/icons/arrow-up-right.svg')" aria-hidden="true"></span></a></div>
@@ -127,7 +139,7 @@
       </div>
       <div>
         <dt>Myelinated</dt>
-        <dd><time datetime="2026-12-22T06:13:19+00:00" title="生成于 2026-12-22T06:13:19+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
+        <dd><time datetime="2026-12-22T20:08:42+00:00" title="生成于 2026-12-22T20:08:42+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
       </div>
     </dl>
   </div>

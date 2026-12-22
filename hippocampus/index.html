@@ -21,10 +21,11 @@
   <link rel="dns-prefetch" href="https://unpkg.com">
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.3.1/files/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.1/files/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=e3b477b316c7">
-  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=301991a8bd0b">
-  <script src="/graymatter/assets/js/archive-facets.js?v=eeebe12f48b3" defer></script>
-  <script src="/graymatter/assets/js/site.js?v=0946b9983f07" defer></script>
+  <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=d20cf3121a41">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=87b1d14d7afb">
+  
+  <script src="/graymatter/assets/js/archive-facets.js?v=d2352c28142e" defer></script>
+  <script src="/graymatter/assets/js/site.js?v=33f650af61a8" defer></script>
   
   
 </head>
@@ -63,6 +64,10 @@
 
           </nav>
         </section>
+        <nav class="menu-page-jumps" aria-label="页面快速跳转">
+          <a class="rail-top-link icon-text" href="#main-content" aria-label="回到页面顶部" title="回到页面顶部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-up.svg')" aria-hidden="true"></span><span>回到顶部</span></a>
+          <a class="rail-top-link icon-text" href="#page-end" aria-label="跳转到页面底部" title="跳转到页面底部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-down.svg')" aria-hidden="true"></span><span>跳到底部</span></a>
+        </nav>
       </div>
     </details>
   </div>
@@ -90,21 +95,33 @@
             <span class="ui-icon archive-sort-glyph" data-sort-icon style="--icon: url('/graymatter/assets/icons/sort-newest.svg')" aria-hidden="true"></span>
           </button>
         </div>
+        <button class="archive-view-toggle" type="button" data-archive-view aria-label="当前视图：卡片，切换到时间轴视图" title="切换到时间轴视图" aria-pressed="false"><span class="ui-icon archive-view-icon" style="--icon: url('/graymatter/assets/icons/archive-cards.svg')" aria-hidden="true"></span></button>
       </div>
       <p class="listing-status" data-listing-status role="status">正在加载文章索引…</p>
       <noscript><p class="listing-status">请启用 JavaScript 来搜索和筛选文章。</p></noscript>
       <ol class="post-grid" data-post-list data-page-size="20" aria-label="文章列表"></ol>
+      <section class="archive-timeline" data-archive-timeline aria-label="按创建日期排列的文章时间轴" hidden>
+        <div class="timeline-canvas" data-timeline-canvas></div>
+      </section>
     </section>
     <aside class="page-rail" aria-label="列表筛选">
   
+  
   <form class="listing-filters" data-listing-filters data-posts-url="/graymatter/data/posts.json" data-base-url="/graymatter" hidden>
-    <fieldset class="sidebar-section"><legend><span>年份</span><span class="filter-legend-controls"><button type="button" class="filter-reset" data-filter-reset-year aria-label="清除年份筛选" title="清除年份筛选"><span class="ui-icon" aria-hidden="true"></span></button></span></legend><div class="filter-choices">
-      <button type="button" class="category-tag filter-choice" value="2020" data-filter-year aria-pressed="false">2020 <span data-filter-count>1</span></button><button type="button" class="category-tag filter-choice" value="2019" data-filter-year aria-pressed="false">2019 <span data-filter-count>1</span></button><button type="button" class="category-tag filter-choice" value="2014" data-filter-year aria-pressed="false">2014 <span data-filter-count>8</span></button><button type="button" class="category-tag filter-choice" value="2013" data-filter-year aria-pressed="false">2013 <span data-filter-count>7</span></button><button type="button" class="category-tag filter-choice" value="2012" data-filter-year aria-pressed="false">2012 <span data-filter-count>10</span></button><button type="button" class="category-tag filter-choice" value="2011" data-filter-year aria-pressed="false">2011 <span data-filter-count>26</span></button><button type="button" class="category-tag filter-choice" value="2010" data-filter-year aria-pressed="false">2010 <span data-filter-count>2</span></button>
+    <fieldset class="sidebar-section series-filter-section"><legend><span>系列</span><span class="filter-legend-controls"><button type="button" class="filter-reset" data-filter-reset-series aria-label="清除系列筛选" title="清除系列筛选"><span class="ui-icon" aria-hidden="true"></span></button></span></legend><div class="filter-choices">
+      <button type="button" class="tag-chip filter-choice" value="0371243a" data-filter-series aria-pressed="false">CADMUS <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="5fded717" data-filter-series aria-pressed="false">厦门水域原生调查计划 <span data-filter-count>4</span></button><button type="button" class="tag-chip filter-choice" value="39a01cf5" data-filter-series aria-pressed="false">天文奇观记录 <span data-filter-count>3</span></button><button type="button" class="tag-chip filter-choice" value="ffe59d27" data-filter-series aria-pressed="false">｢发现｣ 外传 <span data-filter-count>4</span></button><button type="button" class="tag-chip filter-choice" value="bafc50c0" data-filter-series aria-pressed="false">｢发现｣ 小传 <span data-filter-count>18</span></button><button type="button" class="tag-chip filter-choice" value="5c55be02" data-filter-series aria-pressed="false">｢发现｣ 昆虫篇 <span data-filter-count>5</span></button><button type="button" class="tag-chip filter-choice" value="4ab52884" data-filter-series aria-pressed="false">｢发现｣ 正篇 <span data-filter-count>10</span></button><button type="button" class="tag-chip filter-choice" value="ea17e82b" data-filter-series aria-pressed="false">｢发现｣ 观鸟日记 <span data-filter-count>2</span></button><button type="button" class="tag-chip filter-choice" value="b8cfe395" data-filter-series aria-pressed="false">｢发现｣ 鱼市考察 <span data-filter-count>7</span></button>
     </div></fieldset>
-    <fieldset class="sidebar-section topic-filter-section"><legend><span>标签</span><span class="filter-legend-controls"><button type="button" class="toggle-switch filter-match-toggle" data-filter-match value="any" aria-pressed="true" aria-label="主题匹配：任一（OR）" title="主题匹配：任一（OR）">OR</button><button type="button" class="filter-reset" data-filter-reset-topics aria-label="清除标签筛选" title="清除标签筛选"><span class="ui-icon" aria-hidden="true"></span></button></span></legend><div class="filter-choices">
-      <button type="button" class="category-tag filter-choice" value="8006e649" data-filter-topic aria-pressed="false">CADMUS <span data-filter-count>1</span></button><button type="button" class="category-tag filter-choice" value="17e67e2a" data-filter-topic aria-pressed="false">厦门水域原生调查计划 <span data-filter-count>4</span></button><button type="button" class="category-tag filter-choice" value="413f03a8" data-filter-topic aria-pressed="false">天文奇观记录 <span data-filter-count>3</span></button><button type="button" class="category-tag filter-choice" value="9d5875b1" data-filter-topic aria-pressed="false">时事 <span data-filter-count>1</span></button><button type="button" class="category-tag filter-choice" value="335d4087" data-filter-topic aria-pressed="false">｢发现｣ 外传 <span data-filter-count>4</span></button><button type="button" class="category-tag filter-choice" value="bf76e8cc" data-filter-topic aria-pressed="false">｢发现｣ 小传 <span data-filter-count>18</span></button><button type="button" class="category-tag filter-choice" value="bedaf178" data-filter-topic aria-pressed="false">｢发现｣ 昆虫篇 <span data-filter-count>5</span></button><button type="button" class="category-tag filter-choice" value="ec8f6612" data-filter-topic aria-pressed="false">｢发现｣ 正篇 <span data-filter-count>10</span></button><button type="button" class="category-tag filter-choice" value="8bc4d1b9" data-filter-topic aria-pressed="false">｢发现｣ 观鸟日记 <span data-filter-count>2</span></button><button type="button" class="category-tag filter-choice" value="902afadb" data-filter-topic aria-pressed="false">｢发现｣ 鱼市考察 <span data-filter-count>7</span></button>
+    <fieldset class="sidebar-section tag-filter-section"><legend><span>标签</span><span class="filter-legend-controls"><button type="button" class="toggle-switch filter-match-toggle" data-filter-match value="any" aria-pressed="true" aria-label="标签匹配：任一（OR）" title="标签匹配：任一（OR）">OR</button><button type="button" class="filter-reset" data-filter-reset-tags aria-label="清除标签筛选" title="清除标签筛选"><span class="ui-icon" aria-hidden="true"></span></button></span></legend><div class="filter-choices">
+      <button type="button" class="tag-chip filter-choice" value="5eaa89f4" data-filter-tag aria-pressed="false">医学 <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="6e658318" data-filter-tag aria-pressed="false">数学 <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="9d5875b1" data-filter-tag aria-pressed="false">时事 <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="c0fa1f56" data-filter-tag aria-pressed="false">游记 <span data-filter-count>6</span></button><button type="button" class="tag-chip filter-choice" value="7fcf42ed" data-filter-tag aria-pressed="false">视频 <span data-filter-count>8</span></button>
+    </div></fieldset>
+    <fieldset class="sidebar-section year-filter-section"><legend><span>年份</span><span class="filter-legend-controls"><button type="button" class="filter-reset" data-filter-reset-year aria-label="清除年份筛选" title="清除年份筛选"><span class="ui-icon" aria-hidden="true"></span></button></span></legend><div class="filter-choices">
+      <button type="button" class="tag-chip filter-choice" value="2020" data-filter-year aria-pressed="false">2020 <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="2019" data-filter-year aria-pressed="false">2019 <span data-filter-count>1</span></button><button type="button" class="tag-chip filter-choice" value="2014" data-filter-year aria-pressed="false">2014 <span data-filter-count>8</span></button><button type="button" class="tag-chip filter-choice" value="2013" data-filter-year aria-pressed="false">2013 <span data-filter-count>7</span></button><button type="button" class="tag-chip filter-choice" value="2012" data-filter-year aria-pressed="false">2012 <span data-filter-count>10</span></button><button type="button" class="tag-chip filter-choice" value="2011" data-filter-year aria-pressed="false">2011 <span data-filter-count>26</span></button><button type="button" class="tag-chip filter-choice" value="2010" data-filter-year aria-pressed="false">2010 <span data-filter-count>2</span></button>
     </div></fieldset>
   </form>
+  <nav class="rail-page-jumps" aria-label="页面快速跳转">
+  <a class="rail-top-link icon-text" href="#main-content" aria-label="回到页面顶部" title="回到页面顶部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-up.svg')" aria-hidden="true"></span><span>回到顶部</span></a>
+  <a class="rail-top-link icon-text" href="#page-end" aria-label="跳转到页面底部" title="跳转到页面底部"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/arrow-down.svg')" aria-hidden="true"></span><span>跳到底部</span></a>
+</nav>
 </aside>
   </div>
 </main>
@@ -130,7 +147,7 @@
       </div>
       <div>
         <dt>Myelinated</dt>
-        <dd><time datetime="2026-12-22T06:13:19+00:00" title="生成于 2026-12-22T06:13:19+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
+        <dd><time datetime="2026-12-22T20:08:42+00:00" title="生成于 2026-12-22T20:08:42+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
       </div>
     </dl>
   </div>

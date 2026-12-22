@@ -8,9 +8,9 @@
     root.dataset.landingTheme = dark ? 'dark' : 'light';
     themeToggles.forEach(toggle => {
       toggle.setAttribute('aria-checked', String(dark));
-      toggle.title = dark ? '当前：夜间，切换到日间' : '当前：日间，切换到夜间';
+      toggle.title = dark ? '\u5f53\u524d\uff1a\u591c\u95f4\uff0c\u5207\u6362\u5230\u65e5\u95f4' : '\u5f53\u524d\uff1a\u65e5\u95f4\uff0c\u5207\u6362\u5230\u591c\u95f4';
       const label = toggle.querySelector('[data-theme-label]');
-      if (label) label.textContent = dark ? '夜间' : '日间';
+      if (label) label.textContent = dark ? '澶滈棿' : '鏃ラ棿';
     });
     if (themeColor) themeColor.content = dark ? '#11161d' : '#ffffff';
     if (persist) {
@@ -27,7 +27,10 @@
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('pageshow', () => {
-    if (!location.hash) window.scrollTo(0, 0);
+    if (location.hash) return;
+    const scrollToTop = () => window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    scrollToTop();
+    requestAnimationFrame(() => requestAnimationFrame(scrollToTop));
   });
 
   const formatDate = value => {
@@ -54,10 +57,10 @@
           if (!time) return;
           time.dateTime = value;
           time.textContent = value.slice(0, 10);
-          time.title = `${title} ${value}（UTC）`;
+          time.title = `${title} ${value} (UTC)`;
         };
-        setDate('[data-assets-date]', metadata.assets_date, '资源最近修改于');
-        setDate('[data-myelinated-at]', metadata.myelinated_at, '生成于');
+        setDate('[data-assets-date]', metadata.assets_date, '\u8d44\u6e90\u66f4\u65b0');
+        setDate('[data-myelinated-at]', metadata.myelinated_at, '\u7f51\u7ad9\u66f4\u65b0');
       })
       .catch(() => {}); // The generated HTML remains usable without JavaScript/network.
   }
@@ -164,7 +167,7 @@
             meta.append(time);
           }
           if (observation.place_guess) {
-            if (meta.childNodes.length) meta.append(' · ');
+            if (meta.childNodes.length) meta.append(' 路 ');
             meta.append(observation.place_guess);
           }
           if (meta.childNodes.length) details.append(meta);
@@ -174,16 +177,16 @@
           inatGallery.append(item);
         }
         if (galleryCount) {
-          galleryCount.textContent = `${inatGallery.children.length} 条记录`;
+          galleryCount.textContent = `${inatGallery.children.length} observations`;
           galleryCount.hidden = false;
         }
         if (status) {
           if (inatGallery.children.length) status.remove();
-          else status.textContent = '暂无带照片的公开观察。';
+          else status.textContent = '\u76ee\u524d\u6ca1\u6709\u53ef\u663e\u793a\u7684\u516c\u5f00\u7814\u7a76\u7ea7\u5730\u70b9';
         }
       })
       .catch(() => {
-        if (status) status.textContent = 'iNaturalist 暂时无法连接，请稍后重试或访问个人主页。';
+        if (status) status.textContent = 'iNaturalist map is temporarily unavailable.';
       });
   }
 
@@ -213,140 +216,149 @@
             [latitude, longitude] = observation.location.split(',').map(Number);
           }
           if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue;
-          locations.set(String(observation.id), { latitude, longitude, name: observation.place_guess || 'iNaturalist observation' });
+          locations.set(String(observation.id), {
+            latitude,
+            longitude,
+            name: observation.place_guess || 'iNaturalist observation',
+          });
         }
-        if (status) status.remove();
         if (!locations.size) {
-          inatMap.append(Object.assign(document.createElement('p'), { className: 'inat-map-empty', textContent: '最近 100 条观察中没有可公开显示的坐标地点。' }));
+          if (status) status.textContent = '\u6700\u8fd1 100 \u6761\u89c2\u5bdf\u4e2d\u6ca1\u6709\u53ef\u516c\u5f00\u663e\u793a\u7684\u5750\u6807\u5730\u70b9\u3002';
           return;
         }
+
         const points = [...locations.values()];
-        const map = document.createElement('div');
-        map.className = 'inat-map-canvas';
-        inatMap.setAttribute('aria-label', `显示最近 ${points.length} 条 iNaturalist 观察地点的地图`);
-        const mapLayer = document.createElement('div');
-        mapLayer.className = 'inat-map-layer';
-        const markerLayer = document.createElement('div');
-        markerLayer.className = 'inat-map-markers';
-        map.append(mapLayer, markerLayer);
+        const latitudeY = latitude => {
+          const bounded = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+          const radians = bounded * Math.PI / 180;
+          return (1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2;
+        };
+        const xs = points
+          .map(point => ((point.longitude + 180) / 360 + 1) % 1)
+          .sort((a, b) => a - b);
+        let startX = xs[0];
+        let spanX = 0;
+        if (xs.length > 1) {
+          let largestGap = -1;
+          let gapIndex = 0;
+          for (let index = 0; index < xs.length; index++) {
+            const next = index === xs.length - 1 ? xs[0] + 1 : xs[index + 1];
+            const gap = next - xs[index];
+            if (gap > largestGap) {
+              largestGap = gap;
+              gapIndex = index;
+            }
+          }
+          startX = xs[(gapIndex + 1) % xs.length];
+          spanX = Math.max(0.0001, 1 - largestGap);
+        }
+        const ys = points.map(point => latitudeY(point.latitude));
+        const minY = Math.min(...ys);
+        const maxY = Math.max(...ys);
+        const spanY = Math.max(0.0001, maxY - minY);
+        const width = Math.max(120, inatMap.clientWidth || 260);
+        const height = Math.max(120, inatMap.clientHeight || width);
+        const padding = Math.min(width, height) * 0.14;
+        const availableWidth = Math.max(1, width - padding * 2);
+        const availableHeight = Math.max(1, height - padding * 2);
+        const zoomX = Math.log2(availableWidth / (512 * (spanX || 0.025)));
+        const zoomY = Math.log2(availableHeight / (512 * (spanY || 0.025)));
+        const zoom = Math.max(1, Math.min(7, zoomX, zoomY));
+        const centerX = ((startX + spanX / 2) % 1 + 1) % 1;
+        const centerY = (minY + maxY) / 2;
+        const centerLatitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * centerY))) * 180 / Math.PI;
+        const centerLongitude = centerX * 360 - 180;
+
+        const canvas = document.createElement('div');
+        canvas.className = 'inat-map-canvas';
+        inatMap.setAttribute('aria-label', `\u663e\u793a\u6700\u8fd1 ${points.length} \u6761 iNaturalist \u89c2\u5bdf\u5730\u70b9\u7684\u5730\u56fe`);
         const tileStatus = document.createElement('span');
         tileStatus.className = 'inat-map-status';
-        tileStatus.textContent = '正在加载地图瓦片…';
-        const credit = document.createElement('small');
-        credit.className = 'inat-map-credit';
-        credit.innerHTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>';
-        inatMap.replaceChildren(map, tileStatus, credit);
+        tileStatus.textContent = '\u6b63\u5728\u52a0\u8f7d\u77e2\u91cf\u5730\u56fe\u2026';
+        inatMap.replaceChildren(canvas, tileStatus);
 
-        const tileSize = 256;
-        const minZoom = 1;
-        const maxZoom = 7;
-        const clampLatitude = latitude => Math.max(-85.05112878, Math.min(85.05112878, latitude));
-        const project = (latitude, longitude, level) => {
-          const count = 2 ** level;
-          const lat = clampLatitude(latitude) * Math.PI / 180;
-          return { x: (longitude + 180) / 360 * count * tileSize, y: (1 - Math.asinh(Math.tan(lat)) / Math.PI) / 2 * count * tileSize };
-        };
-        const meanLatitude = points.reduce((sum, point) => sum + point.latitude, 0) / points.length;
-        const longitudeVector = points.reduce((sum, point) => {
-          const radians = point.longitude * Math.PI / 180;
-          return { x: sum.x + Math.cos(radians), y: sum.y + Math.sin(radians) };
-        }, { x: 0, y: 0 });
-        let zoom = 2;
-        let center = project(meanLatitude, Math.atan2(longitudeVector.y, longitudeVector.x) * 180 / Math.PI, zoom);
-        const tileCache = new Map();
-        let frame = 0;
-        const render = () => {
-          cancelAnimationFrame(frame);
-          frame = requestAnimationFrame(() => {
-            const width = map.clientWidth;
-            const height = map.clientHeight;
-            if (!width || !height) return;
-            const count = 2 ** zoom;
-            const left = center.x - width / 2;
-            const top = center.y - height / 2;
-            const firstX = Math.floor(left / tileSize);
-            const lastX = Math.floor((left + width) / tileSize);
-            const firstY = Math.max(0, Math.floor(top / tileSize));
-            const lastY = Math.min(count - 1, Math.floor((top + height) / tileSize));
-            const needed = new Set();
-            mapLayer.replaceChildren();
-            for (let y = firstY; y <= lastY; y++) {
-              for (let rawX = firstX; rawX <= lastX; rawX++) {
-                const x = ((rawX % count) + count) % count;
-                const key = `${zoom}/${x}/${y}`;
-                needed.add(key);
-                let tile = tileCache.get(key);
-                if (!tile) {
-                  tile = document.createElement('img');
-                  tile.alt = '';
-                  tile.draggable = false;
-                  tile.src = `https://tile.openstreetmap.org/${key}.png`;
-                  tileCache.set(key, tile);
-                }
-                tile.className = 'inat-map-tile';
-                tile.style.left = `${rawX * tileSize - left}px`;
-                tile.style.top = `${y * tileSize - top}px`;
-                mapLayer.append(tile);
-              }
-            }
-            const markers = [];
-            for (const point of points) {
-              const location = project(point.latitude, point.longitude, zoom);
-              let markerX = location.x - left;
-              if (markerX < -width / 2) markerX += count * tileSize;
-              if (markerX > width * 1.5) markerX -= count * tileSize;
-              const markerY = location.y - top;
-              if (markerX < -10 || markerX > width + 10 || markerY < -10 || markerY > height + 10) continue;
-              const marker = document.createElement('span');
-              marker.className = 'inat-map-marker';
-              marker.title = point.name;
-              marker.setAttribute('aria-label', point.name);
-              marker.style.left = `${markerX}px`;
-              marker.style.top = `${markerY}px`;
-              markers.push(marker);
-            }
-            markerLayer.replaceChildren(...markers);
-            tileStatus.hidden = [...needed].every(key => tileCache.get(key)?.complete && tileCache.get(key)?.naturalWidth);
+        const attribution = document.createElement('details');
+        attribution.className = 'inat-map-attribution';
+        const attributionToggle = document.createElement('summary');
+        attributionToggle.textContent = 'i';
+        attributionToggle.setAttribute('aria-label', '\u5730\u56fe\u6765\u6e90\u4e0e\u7248\u6743');
+        attributionToggle.title = '\u5730\u56fe\u6765\u6e90\u4e0e\u7248\u6743';
+        const attributionText = document.createElement('span');
+        const providerLink = document.createElement('a');
+        providerLink.href = 'https://openfreemap.org';
+        providerLink.target = '_blank';
+        providerLink.rel = 'noopener noreferrer';
+        providerLink.textContent = 'OpenFreeMap';
+        attributionText.append(providerLink, document.createTextNode(' 漏 OpenMapTiles 路 '));
+        const osmLink = document.createElement('a');
+        osmLink.href = 'https://www.openstreetmap.org/copyright';
+        osmLink.target = '_blank';
+        osmLink.rel = 'noopener noreferrer';
+        osmLink.textContent = 'OpenStreetMap contributors';
+        attributionText.append(osmLink);
+        attribution.append(attributionToggle, attributionText);
+        inatMap.append(attribution);
+
+        if (!window.maplibregl) {
+          tileStatus.textContent = '\u5730\u56fe\u7ec4\u4ef6\u6682\u65f6\u65e0\u6cd5\u52a0\u8f7d\u3002';
+          return;
+        }
+        const markerColor = getComputedStyle(document.documentElement).getPropertyValue('--map-marker').trim() || '#d84d3f';
+        const mapStyle = 'https://tiles.openfreemap.org/styles/bright';
+        const map = new maplibregl.Map({
+          container: canvas,
+          style: mapStyle,
+          center: [centerLongitude, centerLatitude],
+          zoom,
+          minZoom: zoom,
+          maxZoom: zoom,
+          interactive: false,
+          attributionControl: false,
+          renderWorldCopies: true,
+          cooperativeGestures: false,
+        });
+        map.on('style.load', () => {
+          if (map.getSource('inat-observations')) return;
+          const features = points.map(point => ({
+            type: 'Feature',
+            properties: { name: point.name },
+            geometry: { type: 'Point', coordinates: [point.longitude, point.latitude] },
+          }));
+          map.addSource('inat-observations', {
+            type: 'geojson',
+            data: { type: 'FeatureCollection', features },
           });
-        };
-        const fitPoints = () => {
-          const width = map.clientWidth || 180;
-          const height = map.clientHeight || width;
-          const projected = points.map(point => project(point.latitude, point.longitude, 0));
-          const xs = projected.map(point => point.x).sort((a, b) => a - b);
-          let west = 0;
-          let spanX = tileSize;
-          if (xs.length > 1) {
-            let largestGap = -1;
-            let gapIndex = 0;
-            for (let index = 0; index < xs.length; index++) {
-              const next = index === xs.length - 1 ? xs[0] + tileSize : xs[index + 1];
-              if (next - xs[index] > largestGap) {
-                largestGap = next - xs[index];
-                gapIndex = index;
-              }
-            }
-            west = xs[(gapIndex + 1) % xs.length];
-            spanX = Math.max(0.0001, tileSize - largestGap);
-          }
-          const ys = projected.map(point => point.y);
-          const spanY = Math.max(.0001, Math.max(...ys) - Math.min(...ys));
-          const padding = Math.min(width, height) * 0.14;
-          const usableWidth = Math.max(1, width - padding * 2);
-          const usableHeight = Math.max(1, height - padding * 2);
-          const scale = Math.min(usableWidth / spanX, usableHeight / spanY);
-          zoom = Math.max(minZoom, Math.min(7, Math.floor(Math.log2(Math.max(1, scale)))));
-          const worldWidth = tileSize * 2 ** zoom;
-          const centerX = ((west + spanX / 2) % tileSize + tileSize) % tileSize;
-          center = { x: centerX / tileSize * worldWidth, y: ((Math.min(...ys) + Math.max(...ys)) / 2) * 2 ** zoom };
-        };
-        fitPoints();
-        render();
-        map.tabIndex = -1;
-        new ResizeObserver(render).observe(map);
+          map.addLayer({
+            id: 'inat-observation-glow',
+            type: 'circle',
+            source: 'inat-observations',
+            paint: {
+              'circle-radius': 9,
+              'circle-color': markerColor,
+              'circle-opacity': 0.26,
+              'circle-blur': 0.8,
+            },
+          });
+          map.addLayer({
+            id: 'inat-observation-points',
+            type: 'circle',
+            source: 'inat-observations',
+            paint: {
+              'circle-radius': 4,
+              'circle-color': markerColor,
+              'circle-stroke-color': '#ffffff',
+              'circle-stroke-width': 1.4,
+            },
+          });
+        });
+        map.on('idle', () => { tileStatus.hidden = true; });
+        map.on('error', () => {
+          if (!tileStatus.hidden) tileStatus.textContent = '\u77e2\u91cf\u5730\u56fe\u74e6\u7247\u6682\u65f6\u65e0\u6cd5\u52a0\u8f7d\u3002';
+        });
+        new ResizeObserver(() => map.resize()).observe(inatMap);
       })
       .catch(() => {
-        if (status) status.textContent = '观察地点暂时无法从 iNaturalist 加载。';
+        if (status) status.textContent = '\u89c2\u5bdf\u5730\u70b9\u6682\u65f6\u65e0\u6cd5\u4ece iNaturalist \u52a0\u8f7d\u3002';
       });
   }
 
@@ -463,7 +475,11 @@
       setBackgroundInert(false);
     }
   });
-  siteMenu?.querySelectorAll('.menu-panel a').forEach(link => link.addEventListener('click', closeMenu));
+  menuPanel?.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (link && menuPanel.contains(link)) closeMenu();
+  });
   window.addEventListener?.('keydown', event => {
     if (!siteMenu?.open) return;
     if (event.key === 'Escape') {
@@ -524,7 +540,7 @@
     const originalNextSibling = sidebarContent.nextSibling;
     const sidebarTitle = sidebarContent === pageRail ? Object.assign(document.createElement('h2'), {
       className: 'mobile-toc-title mobile-context-title',
-      textContent: pageRail.getAttribute('aria-label') || '本页侧栏',
+      textContent: pageRail.getAttribute('aria-label') || '鏈〉渚ф爮',
     }) : null;
     const moveSidebarContent = () => {
       if (matchMedia('(max-width: 620px)').matches) {
@@ -580,6 +596,8 @@
 
   const forms = [...document.querySelectorAll('[data-listing-filters]')];
   const grid = document.querySelector('[data-post-list]');
+  const timeline = document.querySelector('[data-archive-timeline]');
+  const viewToggle = document.querySelector('[data-archive-view]');
   const sortControl = document.querySelector('[data-filter-sort]');
   const sortWrap = document.querySelector('[data-archive-sort]');
   const searchInput = document.querySelector('[data-archive-search]');
@@ -592,28 +610,43 @@
     const pageSize = Number(grid.dataset.pageSize) || 20;
     const pager = document.createElement('nav');
     pager.className = 'post-pagination client-pagination';
-    pager.setAttribute('aria-label', '文章列表分页');
+    pager.setAttribute('aria-label', '鏂囩珷鍒楄〃鍒嗛〉');
     grid.after(pager);
+    const timelineCanvas = timeline?.querySelector('[data-timeline-canvas]');
 
     const controls = form => ({
+      series: [...form.querySelectorAll('[data-filter-series]')],
       years: [...form.querySelectorAll('[data-filter-year]')],
       matches: [...form.querySelectorAll('[data-filter-match]')],
-      topics: [...form.querySelectorAll('[data-filter-topic]')],
+      tags: [...form.querySelectorAll('[data-filter-tag]')],
     });
+    const postTags = post => Array.isArray(post.tags) ? post.tags : [];
 
     const stateFromUrl = () => {
       const params = new URLSearchParams(location.search);
       return {
         year: params.get('year') || '',
+        series: params.get('series') || '',
+        view: params.get('view') === 'timeline' ? 'timeline' : 'cards',
         sort: ['oldest', 'title'].includes(params.get('sort')) ? params.get('sort') : 'newest',
         match: params.get('match') === 'all' ? 'all' : 'any',
-        topics: params.getAll('topic'),
+        tags: params.getAll('tag'),
         page: Math.max(1, Number(params.get('page')) || 1),
       };
     };
 
     const syncControls = state => {
-      if (sortWrap) sortWrap.hidden = false;
+      if (sortWrap) sortWrap.hidden = state.view === 'timeline';
+      if (viewToggle) {
+        const timelineView = state.view === 'timeline';
+        const currentView = timelineView ? '\u65f6\u95f4\u8f74' : '\u5361\u7247';
+        const nextView = timelineView ? '\u5361\u7247' : '\u65f6\u95f4\u8f74';
+        viewToggle.setAttribute('aria-pressed', String(timelineView));
+        viewToggle.setAttribute('aria-label', `\u5f53\u524d\u89c6\u56fe\uff1a${currentView}\uff0c\u5207\u6362\u5230${nextView}\u89c6\u56fe`);
+        viewToggle.title = `\u5207\u6362\u5230${nextView}\u89c6\u56fe`;
+        const baseUrl = forms[0].dataset.baseUrl || '';
+        viewToggle.querySelector('.archive-view-icon')?.style.setProperty('--icon', `url("${baseUrl}/assets/icons/archive-${timelineView ? 'timeline' : 'cards'}.svg")`);
+      }
       if (sortControl) {
         const labels = { newest: '\u6700\u65b0\u4f18\u5148', oldest: '\u6700\u65e9\u4f18\u5148', title: '\u6807\u9898\u987a\u5e8f' };
         const description = `\u6392\u5e8f\u65b9\u5f0f\uff1a${labels[state.sort]}\uff08\u70b9\u51fb\u5207\u6362\uff09`;
@@ -626,42 +659,49 @@
       }
       for (const form of forms) {
         const c = controls(form);
+        c.series.forEach(button => button.setAttribute('aria-pressed', String(button.value === state.series)));
         c.years.forEach(button => button.setAttribute('aria-pressed', String(button.value === state.year)));
         c.matches.forEach(button => {
           const isAny = state.match === 'any';
           button.value = state.match;
           button.textContent = isAny ? 'OR' : 'AND';
-          const description = isAny ? '主题匹配：任一（OR）' : '主题匹配：全部（AND）';
+          const description = isAny ? '\u4e3b\u9898\u5339\u914d\uff1a\u4efb\u4e00\uff08OR\uff09' : '\u4e3b\u9898\u5339\u914d\uff1a\u5168\u90e8\uff08AND\uff09';
           button.setAttribute('aria-pressed', String(!isAny));
           button.setAttribute('aria-label', description);
           button.title = description;
         });
-        c.topics.forEach(button => button.setAttribute('aria-pressed', String(state.topics.includes(button.value))));
+        c.tags.forEach(button => button.setAttribute('aria-pressed', String(state.tags.includes(button.value))));
         form.hidden = false;
       }
       updateFacetCounts(state);
     };
 
     const updateFacetCounts = state => {
-      const currentTopicSet = new Set(state.topics);
-      const topicMatch = post => {
-        if (!currentTopicSet.size) return true;
-        const postTopics = new Set((post.categories || []).map(category => category.slug));
+      const currentTagSet = new Set(state.tags);
+      const tagMatch = post => {
+        if (state.series && post.series?.slug !== state.series) return false;
+        if (!currentTagSet.size) return true;
+        const postTagSlugs = new Set(postTags(post).map(tag => tag.slug));
         return state.match === 'all'
-          ? [...currentTopicSet].every(topic => postTopics.has(topic))
-          : [...currentTopicSet].some(topic => postTopics.has(topic));
+          ? [...currentTagSet].every(tag => postTagSlugs.has(tag))
+          : [...currentTagSet].some(tag => postTagSlugs.has(tag));
       };
       for (const form of forms) {
         const c = controls(form);
+        for (const button of c.series) {
+          const count = window.archiveFacetCounts.countSeriesFacet(posts, state, button.value);
+          const countNode = button.querySelector('[data-filter-count]');
+          if (countNode) countNode.textContent = String(count);
+        }
         for (const button of c.years) {
           const count = posts.filter(post =>
-            (!button.value || post.date.startsWith(`${button.value}-`)) && topicMatch(post)
+            (!button.value || post.date.startsWith(`${button.value}-`)) && tagMatch(post)
           ).length;
           const countNode = button.querySelector('[data-filter-count]');
           if (countNode) countNode.textContent = String(count);
         }
-        for (const button of c.topics) {
-          const count = window.archiveFacetCounts.countTopicFacet(posts, state, button.value);
+        for (const button of c.tags) {
+          const count = window.archiveFacetCounts.countTagFacet(posts, state, button.value);
           const countNode = button.querySelector('[data-filter-count]');
           if (countNode) countNode.textContent = String(count);
         }
@@ -671,14 +711,18 @@
     const setUrl = state => {
       const params = new URLSearchParams(location.search);
       params.delete('year');
+      params.delete('series');
+      params.delete('view');
       params.delete('sort');
       params.delete('match');
-      params.delete('topic');
+      params.delete('tag');
       params.delete('page');
       if (state.year) params.set('year', state.year);
+      if (state.series) params.set('series', state.series);
+      if (state.view === 'timeline') params.set('view', 'timeline');
       if (state.sort !== 'newest') params.set('sort', state.sort);
-      if (state.topics.length) {
-        state.topics.forEach(topic => params.append('topic', topic));
+      if (state.tags.length) {
+        state.tags.forEach(tag => params.append('tag', tag));
         params.set('match', state.match);
       }
       if (state.page > 1) params.set('page', String(state.page));
@@ -711,23 +755,185 @@
         banner.append(make('span', 'post-card-image-placeholder'));
       }
       const copy = make('div', 'post-card-copy');
-      const top = make('p', 'post-card-top');
+      const top = make('div', 'post-card-top');
       const time = make('time');
       time.className = 'supplementary-info';
       time.dateTime = post.date;
       time.textContent = formatDate(post.date);
       top.append(time);
+      if (post.series?.label) top.append(make('span', 'series-chip', post.series.label));
+      const tags = make('ul', 'card-tags');
+      tags.setAttribute('aria-label', '\u6807\u7b7e');
+      for (const tag of postTags(post)) tags.append(make('li', 'tag-chip', tag.label));
+      if (tags.children.length) top.append(tags);
       copy.append(top, make('p', 'card-title', post.title));
       if (post.digest) copy.append(make('p', 'post-card-digest', post.digest));
-      const tags = make('ul', 'card-categories');
-      tags.setAttribute('aria-label', '标签');
-      for (const category of post.categories || []) tags.append(make('li', 'category-tag', category.label));
-      if (tags.children.length) copy.append(tags);
       link.append(banner, copy);
       article.append(link);
       item.append(article);
       return item;
     };
+
+    const foldedTimelineYears = new Set();
+    let timelinePosts = [];
+    let timelineWidth = 0;
+    const renderTimeline = matchedPosts => {
+      if (!timelineCanvas) return;
+      timelineCanvas.replaceChildren();
+      const postsByDate = [...matchedPosts].sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title));
+      if (!postsByDate.length) {
+        timelineCanvas.append(make('p', 'empty-state', '\u6ca1\u6709\u7b26\u5408\u5f53\u524d\u7b5b\u9009\u6761\u4ef6\u7684\u6587\u7ae0'));
+        return;
+      }
+
+      const width = Math.max(300, timelineCanvas.clientWidth || 720);
+      timelineWidth = width;
+      const narrow = width < 560;
+      timelineCanvas.classList.toggle('is-narrow', narrow);
+      const axisX = narrow ? 90 : 150;
+      timelineCanvas.style.setProperty('--timeline-axis-x', `${axisX}px`);
+      const byYear = new Map();
+      postsByDate.forEach(post => {
+        const year = post.date.slice(0, 4);
+        if (!byYear.has(year)) byYear.set(year, []);
+        byYear.get(year).push(post);
+      });
+      const rows = [];
+      for (const [year, yearPosts] of byYear) {
+        if (!foldedTimelineYears.has(year)) yearPosts.forEach(post => rows.push({ type: 'post', year, date: post.date, post }));
+      }
+
+      const folds = [];
+      const minimumPostGap = 80;
+      const pixelsPerDay = 2;
+      const monthTickGap = 16;
+      const rowDates = rows.map(row => Date.parse(`${row.date}T00:00:00Z`));
+      const originDate = new Date(`${postsByDate[0].date}T00:00:00Z`);
+      const originYear = originDate.getUTCFullYear();
+      const originMonth = originDate.getUTCMonth() + 1;
+      const lastDate = new Date(`${postsByDate[postsByDate.length - 1].date}T00:00:00Z`);
+      const lastYear = lastDate.getUTCFullYear();
+      const lastMonth = lastDate.getUTCMonth() + 1;
+      const monthTicks = [];
+      const yearTicks = new Map();
+      const yPositions = new Array(rows.length);
+      const rowsByMonth = new Map();
+      rows.forEach((row, index) => {
+        const monthKey = row.date.slice(0, 7);
+        if (!rowsByMonth.has(monthKey)) rowsByMonth.set(monthKey, []);
+        rowsByMonth.get(monthKey).push({ row, index });
+      });
+      let segmentY = 36;
+      for (let year = originYear; year <= lastYear; year++) {
+        const yearKey = String(year);
+        const yearIsFolded = foldedTimelineYears.has(yearKey) || !byYear.has(yearKey);
+        const finalMonth = year === lastYear ? lastMonth : 12;
+        yearTicks.set(yearKey, segmentY);
+        const firstMonth = year === originYear ? originMonth : 1;
+        monthTicks.push({ year, month: firstMonth, y: segmentY });
+        if (yearIsFolded) {
+          segmentY += monthTickGap;
+          continue;
+        }
+        for (let month = firstMonth; month <= finalMonth; month++) {
+          if (month > firstMonth) monthTicks.push({ year, month, y: segmentY });
+          const monthKey = `${year}-${String(month).padStart(2, '0')}`;
+          const monthRows = rowsByMonth.get(monthKey) || [];
+          const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+          monthRows.forEach(({ index }, ordinal) => {
+            yPositions[index] = segmentY + monthTickGap + ordinal * minimumPostGap;
+          });
+          segmentY += monthRows.length
+            ? monthTickGap + Math.max(daysInMonth * pixelsPerDay, monthRows.length * minimumPostGap) + monthTickGap
+            : monthTickGap;
+        }
+      }
+      monthTicks.forEach(tick => { tick.label = true; });
+      const canvasHeight = segmentY + 48;
+      timelineCanvas.style.height = `${canvasHeight}px`;
+
+      const axis = make('span', 'timeline-axis-line');
+      axis.style.left = `${axisX}px`;
+      timelineCanvas.append(axis);
+      for (const tickData of monthTicks) {
+        const tick = make('span', `timeline-month-tick${tickData.month === 1 ? ' is-year-tick' : ''}`);
+        tick.style.top = `${tickData.y}px`;
+        tick.setAttribute('aria-hidden', 'true');
+        timelineCanvas.append(tick);
+        if (tickData.label) {
+          const label = make('span', 'timeline-month-label', String(tickData.month).padStart(2, '0'));
+          label.style.top = `${tickData.y - 6}px`;
+          label.setAttribute('aria-hidden', 'true');
+          timelineCanvas.append(label);
+        }
+      }
+      for (const [year, tickY] of yearTicks) {
+        const yearPosts = byYear.get(year) || [];
+        const yearIsFolded = foldedTimelineYears.has(year);
+        const yearLabel = yearPosts.length
+          ? make('button', 'timeline-year', year)
+          : make('span', 'timeline-year is-empty-year', year);
+        yearLabel.style.top = `${tickY - 10}px`;
+        yearLabel.style.left = narrow ? '0px' : `${axisX - 96}px`;
+        yearLabel.style.width = narrow ? '42px' : '48px';
+        if (yearPosts.length) {
+          yearLabel.type = 'button';
+          if (yearIsFolded) yearLabel.append(make('span', 'timeline-year-state', '+'));
+          yearLabel.setAttribute('aria-expanded', String(!yearIsFolded));
+          yearLabel.setAttribute('aria-label', `${year} \u5e74\uff0c${yearPosts.length} \u7bc7\uff0c${yearIsFolded ? '\u5c55\u5f00' : '\u6298\u53e0'}`);
+          yearLabel.title = yearIsFolded ? '\u5c55\u5f00\u8fd9\u4e00\u5e74' : '\u6298\u53e0\u8fd9\u4e00\u5e74';
+          yearLabel.addEventListener('click', () => {
+            if (yearIsFolded) foldedTimelineYears.delete(year);
+            else foldedTimelineYears.add(year);
+            renderTimeline(timelinePosts);
+          });
+        } else {
+          yearLabel.setAttribute('aria-label', `${year} \u5e74\uff0c0 \u7bc7`);
+        }
+        timelineCanvas.append(yearLabel);
+      }
+      const list = make('ol', 'timeline-event-list');
+      list.setAttribute('aria-label', '\u6309\u521b\u5efa\u65e5\u671f\u6392\u5217\u7684\u6587\u7ae0');
+      for (const [year, tickY] of yearTicks) {
+        const yearPosts = byYear.get(year) || [];
+        if (!yearPosts.length || !foldedTimelineYears.has(year)) continue;
+        const item = make('li', 'timeline-event is-year-folded');
+        item.style.top = `${tickY}px`;
+        const dot = make('span', 'timeline-dot');
+        dot.setAttribute('aria-hidden', 'true');
+        item.append(dot);
+        list.append(item);
+      }
+      rows.forEach((row, index) => {
+        const item = make('li', `timeline-event${row.type === 'year-fold' ? ' is-year-folded' : ''}`);
+        item.style.top = `${yPositions[index]}px`;
+        const article = make('article', 'timeline-event-card');
+        article.classList.add('timeline-side-right');
+        if (row.type === 'year-fold') {
+          article.append(make('span', 'timeline-fold-summary', `${row.count} \u7bc7\u6587\u7ae0\uff0c\u70b9\u51fb\u5e74\u4efd\u5c55\u5f00`));
+        } else {
+          const date = make('time', 'timeline-event-date', formatDate(row.post.date));
+          date.dateTime = row.post.date;
+          const link = make('a', 'timeline-event-title', row.post.title);
+          link.href = row.post.link;
+          const meta = make('div', 'timeline-event-meta');
+          meta.append(date);
+          if (row.post.series?.label) meta.append(make('span', 'series-chip', row.post.series.label));
+          article.append(link, meta);
+        }
+        const dot = make('span', 'timeline-dot');
+        dot.setAttribute('aria-hidden', 'true');
+        item.append(dot, article);
+        list.append(item);
+      });
+      timelineCanvas.append(list);
+    };
+    const timelineResizeObserver = timelineCanvas && typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(() => {
+          if (!timeline?.hidden && timelineCanvas.clientWidth !== timelineWidth) renderTimeline(timelinePosts);
+        })
+      : null;
+    if (timelineCanvas) timelineResizeObserver?.observe(timelineCanvas);
 
     const closeSearchResults = () => {
       if (!searchInput || !searchResults) return;
@@ -748,14 +954,14 @@
       const matches = posts.map(post => {
         const title = (post.title || '').toLocaleLowerCase();
         const digest = (post.digest || '').toLocaleLowerCase();
-        const topics = (post.categories || []).map(category => category.label || '').join(' ').toLocaleLowerCase();
-        const rank = title.startsWith(query) ? 0 : title.includes(query) ? 1 : digest.includes(query) ? 2 : topics.includes(query) ? 3 : 99;
+        const tags = postTags(post).map(tag => tag.label || '').join(' ').toLocaleLowerCase();
+        const rank = title.startsWith(query) ? 0 : title.includes(query) ? 1 : digest.includes(query) ? 2 : tags.includes(query) ? 3 : 99;
         return { post, rank };
       }).filter(match => match.rank < 99)
         .sort((a, b) => a.rank - b.rank || b.post.date.localeCompare(a.post.date))
         .slice(0, 8);
       if (!matches.length) {
-        const empty = make('div', 'archive-search-empty', '没有找到匹配文章');
+        const empty = make('div', 'archive-search-empty', '娌℃湁鎵惧埌鍖归厤鏂囩珷');
         empty.setAttribute('role', 'option');
         empty.setAttribute('aria-disabled', 'true');
         searchResults.append(empty);
@@ -773,7 +979,8 @@
             date.dateTime = post.date;
             meta.append(date);
           }
-          for (const category of post.categories || []) meta.append(make('span', 'category-tag archive-search-tag', category.label));
+          if (post.series?.label) meta.append(make('span', 'series-chip', `绯诲垪锛?{post.series.label}`));
+          for (const tag of postTags(post)) meta.append(make('span', 'tag-chip archive-search-tag', tag.label));
           option.append(title, meta);
           searchResults.append(option);
         });
@@ -784,37 +991,55 @@
 
     const render = (posts, state) => {
       const baseUrl = forms[0].dataset.baseUrl || '';
-      const selected = new Set(state.topics);
+      const selected = new Set(state.tags);
       const filtered = posts.filter(post => {
+        if (state.series && post.series?.slug !== state.series) return false;
         if (state.year && !post.date.startsWith(`${state.year}-`)) return false;
         if (!selected.size) return true;
-        const postTopics = new Set((post.categories || []).map(category => category.slug));
+        const postTagSlugs = new Set(postTags(post).map(tag => tag.slug));
         return state.match === 'all'
-          ? [...selected].every(topic => postTopics.has(topic))
-          : [...selected].some(topic => postTopics.has(topic));
+          ? [...selected].every(tag => postTagSlugs.has(tag))
+          : [...selected].some(tag => postTagSlugs.has(tag));
       });
       if (state.sort === 'oldest') filtered.sort((a, b) => a.date.localeCompare(b.date));
       else if (state.sort === 'title') filtered.sort((a, b) => a.title.localeCompare(b.title));
       else filtered.sort((a, b) => b.date.localeCompare(a.date));
       const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
       state.page = Math.min(state.page, pages);
+      if (total) total.textContent = String(filtered.length);
+      if (staticPagination) staticPagination.hidden = true;
+      if (state.view === 'timeline' && timeline) {
+        grid.hidden = true;
+        pager.hidden = true;
+        timeline.hidden = false;
+        timelinePosts = filtered;
+        renderTimeline(timelinePosts);
+        return filtered;
+      }
+      grid.hidden = false;
+      pager.hidden = false;
+      if (timeline) timeline.hidden = true;
       const shown = filtered.slice((state.page - 1) * pageSize, state.page * pageSize);
       grid.replaceChildren();
       if (shown.length) {
         shown.forEach(post => grid.append(card(post, baseUrl)));
       } else {
         const conditions = [];
-        if (state.year) conditions.push(`年份 ${state.year}`);
+        if (state.series) {
+          const seriesName = controls(forms[0]).series.find(button => button.value === state.series)?.childNodes[0]?.textContent.trim();
+          conditions.push(`绯诲垪 ${seriesName || state.series}`);
+        }
+        if (state.year) conditions.push(`骞翠唤 ${state.year}`);
         if (selected.size) {
-          const topicNames = controls(forms[0]).topics
+          const tagNames = controls(forms[0]).tags
             .filter(button => selected.has(button.value))
             .map(button => button.childNodes[0]?.textContent.trim() || button.textContent.trim());
-          const rule = state.match === 'all' ? '全部满足' : '任一满足';
-          conditions.push(`主题 ${topicNames.join('、')} (${rule})`);
+          const rule = state.match === 'all' ? '鍏ㄩ儴婊¤冻' : '浠讳竴婊¤冻';
+          conditions.push(`Tags ${tagNames.join(', ')} (${rule})`);
         }
         const message = conditions.length
-          ? `没有符合条件的文章：${conditions.join('；')}`
-          : '没有文章';
+          ? `No posts match: ${conditions.join('; ')}`
+          : 'No posts';
         grid.append(make('li', 'empty-state', message));
       }
       if (total) total.textContent = String(filtered.length);
@@ -829,20 +1054,20 @@
         previous.append(previousIcon);
         previous.type = 'button';
         previous.disabled = state.page === 1;
-        previous.setAttribute('aria-label', '上一页');
+        previous.setAttribute('aria-label', '\u4e0a\u4e00\u9875');
         previous.title = '\u4e0a\u4e00\u9875';
         previous.addEventListener('click', () => changePage(state.page - 1));
         const jump = make('select', 'page-jump');
-        jump.setAttribute('aria-label', `当前第${state.page}页，共${pages}页，跳转列表页`);
-        jump.setAttribute('aria-label', '跳至列表页');
+        jump.setAttribute('aria-label', '\u8df3\u81f3\u5217\u8868\u9875');
+        jump.setAttribute('aria-label', '\u8df3\u81f3\u5217\u8868\u9875');
         for (let page = 1; page <= pages; page++) {
-          const option = make('option', '', `第${page}页`);
+          const option = make('option', '', `\u7b2c${page}\u9875`);
           option.value = String(page);
           option.selected = page === state.page;
           jump.append(option);
         }
         jump.addEventListener('change', () => changePage(Number(jump.value)));
-        const label = make('span', 'pagination-total', `，共${pages}页`);
+        const label = make('span', 'pagination-total', `\uff0f${pages}`);
         const next = make('button', 'nav-arrow');
         const nextIcon = make('span', 'ui-icon');
         nextIcon.setAttribute('aria-hidden', 'true');
@@ -850,7 +1075,7 @@
         next.append(nextIcon);
         next.type = 'button';
         next.disabled = state.page === pages;
-        next.setAttribute('aria-label', '下一页');
+        next.setAttribute('aria-label', '\u4e0b\u4e00\u9875');
         next.title = '\u4e0b\u4e00\u9875';
         next.addEventListener('click', () => changePage(state.page + 1));
         links.append(previous, jump, label, next);
@@ -898,20 +1123,27 @@
       state.page = page;
       apply(true);
     };
+    viewToggle?.addEventListener('click', () => {
+      state.view = state.view === 'timeline' ? 'cards' : 'timeline';
+      state.page = 1;
+      apply(true);
+    });
 
     forms.forEach(form => {
       form.addEventListener('click', event => {
         const target = event.target instanceof Element ? event.target : event.target.parentElement;
         const yearButton = target?.closest('[data-filter-year]');
-        const topicButton = target?.closest('[data-filter-topic]');
+        const seriesButton = target?.closest('[data-filter-series]');
+        const tagButton = target?.closest('[data-filter-tag]');
         const matchButton = target?.closest('[data-filter-match]');
-        if (!yearButton && !topicButton && !matchButton) return;
+        if (!yearButton && !seriesButton && !tagButton && !matchButton) return;
         if (yearButton) state.year = state.year === yearButton.value ? '' : yearButton.value;
+        if (seriesButton) state.series = state.series === seriesButton.value ? '' : seriesButton.value;
         if (matchButton) state.match = state.match === 'any' ? 'all' : 'any';
-        if (topicButton) {
-          state.topics = state.topics.includes(topicButton.value)
-            ? state.topics.filter(topic => topic !== topicButton.value)
-            : [...state.topics, topicButton.value];
+        if (tagButton) {
+          state.tags = state.tags.includes(tagButton.value)
+            ? state.tags.filter(tag => tag !== tagButton.value)
+            : [...state.tags, tagButton.value];
         }
         state.page = 1;
         apply(true);
@@ -921,8 +1153,13 @@
         state.page = 1;
         apply(true);
       });
-      form.querySelector('[data-filter-reset-topics]')?.addEventListener('click', () => {
-        state.topics = [];
+      form.querySelector('[data-filter-reset-series]')?.addEventListener('click', () => {
+        state.series = '';
+        state.page = 1;
+        apply(true);
+      });
+      form.querySelector('[data-filter-reset-tags]')?.addEventListener('click', () => {
+        state.tags = [];
         state.match = 'any';
         state.page = 1;
         apply(true);
@@ -942,9 +1179,9 @@
       .catch(() => {
         forms.forEach(form => { form.hidden = true; });
         if (sortWrap) sortWrap.hidden = true;
-        if (status) status.textContent = '文章索引暂时无法加载，请稍后重试。';
+        if (status) status.textContent = 'Post index unavailable. Refresh to try again.';
         else {
-          const notice = make('p', 'listing-status', '文章索引暂时无法加载，请稍后重试。');
+          const notice = make('p', 'listing-status', 'Post index unavailable. Refresh to try again.');
           pageRail?.append(notice);
         }
       });
@@ -989,6 +1226,7 @@
     let pinchStartDistance = 0;
     let pinchStartScale = 1;
     let lastPointer = null;
+    let swipeStart = null;
 
     const paintImage = () => {
       viewerImage.style.transform = `translate(${offsetX}px, ${offsetY}px) scale(${scale})`;
@@ -1013,6 +1251,7 @@
       imageViewer.querySelectorAll('.image-viewer-nav').forEach(button => { button.disabled = images.length < 2; });
       pointers.clear();
       lastPointer = null;
+      swipeStart = null;
       setScale(1);
     };
     const openImage = image => {
@@ -1026,7 +1265,7 @@
       image.classList.add('zoomable-image');
       image.tabIndex = 0;
       image.setAttribute('role', 'button');
-      image.setAttribute('aria-label', `${image.alt || '图片'}，点击放大查看`);
+      image.setAttribute('aria-label', `${image.alt || 'Image'}; open image viewer`);
       image.addEventListener('click', event => {
         if (image.closest('a')) event.preventDefault();
         openImage(image);
@@ -1045,7 +1284,7 @@
     imageViewer.querySelector('[data-image-zoom-out]')?.addEventListener('click', () => setScale(scale - .25));
     imageViewer.querySelector('[data-image-reset]')?.addEventListener('click', () => setScale(1));
     imageViewer.addEventListener('click', event => {
-      if (event.target === imageViewer) imageViewer.close();
+      if (event.target === imageViewer || event.target === viewerStage) imageViewer.close();
     });
     imageViewer.addEventListener('close', () => {
       pointers.clear();
@@ -1062,11 +1301,13 @@
       viewerStage.setPointerCapture(event.pointerId);
       pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
       if (pointers.size === 2) {
+        swipeStart = null;
         const [first, second] = [...pointers.values()];
         pinchStartDistance = pointDistance(first, second);
         pinchStartScale = scale;
       } else {
         lastPointer = { x: event.clientX, y: event.clientY };
+        swipeStart = scale === 1 ? { x: event.clientX, y: event.clientY, pointerType: event.pointerType } : null;
       }
     });
     viewerStage.addEventListener('pointermove', event => {
@@ -1083,9 +1324,17 @@
       }
     });
     const stopPointer = event => {
+      const start = swipeStart;
+      const deltaX = event.clientX - (start?.x ?? event.clientX);
+      const deltaY = event.clientY - (start?.y ?? event.clientY);
       pointers.delete(event.pointerId);
       lastPointer = pointers.size === 1 ? [...pointers.values()][0] : null;
       if (pointers.size < 2) pinchStartDistance = 0;
+      swipeStart = null;
+      if (start && scale === 1 && Math.abs(deltaX) >= 52 && Math.abs(deltaX) > Math.abs(deltaY) * 1.25) {
+        if (deltaX < 0) showImage(imageIndex + 1);
+        else showImage(imageIndex - 1);
+      }
     };
     viewerStage.addEventListener('pointerup', stopPointer);
     viewerStage.addEventListener('pointercancel', stopPointer);
@@ -1114,6 +1363,11 @@
   }));
   if (!links.length || !headings.length) return;
   const headingById = new Map(headings.map(heading => [heading.id, heading]));
+  const headingActivationLine = () => {
+    const header = document.querySelector('.site-header');
+    if (!header || header.classList.contains('is-retracted')) return 0;
+    return Math.max(0, header.getBoundingClientRect().bottom);
+  };
   let queued = false;
   let programmaticScrollY = null;
   const setActive = active => {
@@ -1152,7 +1406,7 @@
       const range = Math.max(1, box.height - innerHeight);
       progress.style.transform = `scaleX(${Math.max(0, Math.min(1, -box.top / range))})`;
     }
-    const activationLine = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+    const activationLine = headingActivationLine();
     let active = headings[0]?.id;
     for (const heading of headings) {
       if (heading.getBoundingClientRect().top > activationLine) break;
@@ -1163,12 +1417,14 @@
     setActive(active);
   };
   links.forEach(link => link.addEventListener('click', event => {
+    if (event.defaultPrevented) return;
     let id;
     try { id = decodeURIComponent(link.hash.slice(1)); } catch { return; }
     const heading = headingById.get(id);
     if (!heading) return;
     event.preventDefault();
-    const activationLine = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+    closeMenu();
+    const activationLine = headingActivationLine();
     const top = Math.max(0, heading.getBoundingClientRect().top + scrollY - activationLine);
     const root = document.documentElement;
     const previousBehavior = root.style.scrollBehavior;
