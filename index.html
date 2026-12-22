@@ -1,11 +1,11 @@
-
-
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try { document.documentElement.dataset.landingTheme = localStorage.getItem('landing-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) { document.documentElement.dataset.landingTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }</script>
   <meta name="theme-color" content="#f8f9fb">
+  
   
   <meta name="description" content="灰质是 LykosEremos 的个人博客。">
   <meta property="og:title" content="灰质 · graymatter">
@@ -16,21 +16,29 @@
   <link rel="icon" href="/graymatter/assets/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/graymatter/assets/apple-touch-icon.png">
   <link rel="manifest" href="/graymatter/assets/site.webmanifest">
-  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=55ce98da32d2">
-  <script src="/graymatter/assets/js/site.js?v=89915c7d7fb4" defer></script>
-  <script src="/graymatter/assets/js/landing.js?v=9e6b31f85c1a" defer></script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="dns-prefetch" href="https://mirrors.sustech.edu.cn">
+  <link rel="dns-prefetch" href="https://unpkg.com">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.3.1/files/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.1/files/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=e3b477b316c7">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=988a07c69c60">
+  <script src="/graymatter/assets/js/archive-facets.js?v=eeebe12f48b3" defer></script>
+  <script src="/graymatter/assets/js/site.js?v=9b86cf3620eb" defer></script>
+  <script src="/graymatter/assets/js/landing.js?v=f4eff1dbe92c" defer></script>
   
 </head>
 <body id="top" class="landing-page">
   
   
 <main class="landing-splash" id="main-content">
-  <img class="landing-map" data-landing-map src="/graymatter/assets/amoya.png" alt="" fetchpriority="high">
+  <picture class="landing-map" data-landing-map><source srcset="/graymatter/assets/amoya.webp" type="image/webp"><img src="/graymatter/assets/amoya.png" alt="" fetchpriority="high" decoding="async"></picture>
   <div class="landing-veil" aria-hidden="true"></div>
   <section class="landing-splash-content" aria-labelledby="landing-title">
     <h1 id="landing-title">灰质</h1>
-    <a class="landing-enter" href="/graymatter/hippocampus/"><span>海马体</span><span aria-hidden="true">↗</span></a>
+    <div class="landing-copy"><p><a href="/graymatter/hippocampus/" title="文章索引">海马体</a></p></div>
   </section>
+  
   <section class="landing-updates" aria-labelledby="landing-updates-title">
     <h2 id="landing-updates-title">最近更新</h2>
     <ul>
@@ -42,8 +50,11 @@
       <li><time datetime="2014-04-13">2014-04-13</time><a href="/graymatter/hippocampus/badffb31">华府樱记</a></li>
       
     </ul>
-    <p class="landing-copyright">© 2010–2026 · GRAYMATTER</p>
   </section>
+  
+  <button class="landing-theme-toggle" type="button" role="switch" aria-checked="false" data-landing-theme-toggle aria-label="昼夜主题" title="切换昼夜主题">
+    <span class="landing-theme-choice" aria-hidden="true"><span class="landing-theme-indicator"></span><span class="landing-theme-icon landing-theme-sun"></span><span class="landing-theme-icon landing-theme-moon"></span></span>
+  </button>
 </main>
 
   

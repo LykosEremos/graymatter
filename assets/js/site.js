@@ -1,8 +1,40 @@
 (() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  addEventListener('pageshow', () => {
+    if (!location.hash) window.scrollTo(0, 0);
+  });
+
   const formatDate = value => {
     const match = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})/);
     return match ? `${match[1]}-${match[2]}-${match[3]}` : (value || '');
   };
+
+  // Retained pages get current site metadata without being rebuilt individually.
+  const siteFooter = document.querySelector('[data-site-metadata-url]');
+  if (siteFooter) {
+    fetch(siteFooter.dataset.siteMetadataUrl, { cache: 'no-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error('Site metadata request failed');
+        return response.json();
+      })
+      .then(metadata => {
+        const version = siteFooter.querySelector('[data-generator-version]');
+        if (version && typeof metadata.generator_version === 'string') {
+          version.textContent = `v${metadata.generator_version}`;
+        }
+        const setDate = (selector, value, title) => {
+          if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T|$)/.test(value)) return;
+          const time = siteFooter.querySelector(selector);
+          if (!time) return;
+          time.dateTime = value;
+          time.textContent = value.slice(0, 10);
+          time.title = `${title} ${value}（UTC）`;
+        };
+        setDate('[data-assets-date]', metadata.assets_date, '资源最近修改于');
+        setDate('[data-myelinated-at]', metadata.myelinated_at, '生成于');
+      })
+      .catch(() => {}); // The generated HTML remains usable without JavaScript/network.
+  }
 
   const inatBio = document.querySelector('[data-inat-bio]');
   if (inatBio) {
@@ -40,6 +72,7 @@
   const inatGallery = document.querySelector('[data-inat-gallery]');
   if (inatGallery) {
     const status = document.querySelector('[data-inat-status]');
+    const galleryCount = document.querySelector('[data-inat-gallery-count]');
     const params = new URLSearchParams({
       user_login: inatGallery.dataset.inatUser,
       per_page: '12',
@@ -76,7 +109,9 @@
           if (!photo) continue;
           const commonName = observation.taxon?.preferred_common_name || observation.species_guess || observation.taxon?.name || 'Unidentified observation';
           const scientificName = observation.taxon?.name || '';
+          const item = node('li');
           const card = node('article', 'inat-card interactive-card');
+          card.setAttribute('aria-label', commonName);
           const link = node('a', 'inat-card-link');
           link.href = `https://www.inaturalist.org/observations/${observation.id}`;
           link.target = '_blank';
@@ -91,12 +126,30 @@
 
           const details = node('div', 'inat-card-copy');
           details.append(node('p', 'card-title', commonName));
-          if (scientificName && scientificName !== commonName) details.append(node('p', 'supplementary-info inat-scientific-name', scientificName));
-          const meta = [formatDate(observation.observed_on), observation.place_guess].filter(Boolean).join(' · ');
-          if (meta) details.append(node('p', 'supplementary-info inat-observation-meta', meta));
+          if (scientificName && scientificName !== commonName) {
+            const scientific = node('p', 'supplementary-info inat-scientific-name');
+            scientific.append(node('i', '', scientificName));
+            details.append(scientific);
+          }
+          const meta = node('p', 'supplementary-info inat-observation-meta');
+          if (observation.observed_on) {
+            const time = node('time', '', formatDate(observation.observed_on));
+            time.dateTime = observation.observed_on;
+            meta.append(time);
+          }
+          if (observation.place_guess) {
+            if (meta.childNodes.length) meta.append(' · ');
+            meta.append(observation.place_guess);
+          }
+          if (meta.childNodes.length) details.append(meta);
           link.append(image, details);
           card.append(link);
-          inatGallery.append(card);
+          item.append(card);
+          inatGallery.append(item);
+        }
+        if (galleryCount) {
+          galleryCount.textContent = `${inatGallery.children.length} 条记录`;
+          galleryCount.hidden = false;
         }
         if (status) {
           if (inatGallery.children.length) status.remove();
@@ -144,9 +197,7 @@
         const points = [...locations.values()];
         const map = document.createElement('div');
         map.className = 'inat-map-canvas';
-        map.tabIndex = 0;
-        map.setAttribute('role', 'application');
-        map.setAttribute('aria-label', `显示最近 ${points.length} 条 iNaturalist 观察地点的地图`);
+        inatMap.setAttribute('aria-label', `显示最近 ${points.length} 条 iNaturalist 观察地点的地图`);
         const mapLayer = document.createElement('div');
         mapLayer.className = 'inat-map-layer';
         const markerLayer = document.createElement('div');
@@ -155,7 +206,7 @@
         const tileStatus = document.createElement('span');
         tileStatus.className = 'inat-map-status';
         tileStatus.textContent = '正在加载地图瓦片…';
-        const credit = document.createElement('span');
+        const credit = document.createElement('small');
         credit.className = 'inat-map-credit';
         credit.innerHTML = '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a>';
         inatMap.replaceChildren(map, tileStatus, credit);
@@ -321,12 +372,62 @@
   const focusableMenuItems = () => [...(menuPanel?.querySelectorAll(
     'a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])'
   ) || [])].filter(item => !item.hidden && item.getAttribute('aria-hidden') !== 'true');
-  const closeMenu = () => {
+  let menuCloseTimer = null;
+  const finishMenuClose = () => {
     if (!siteMenu?.open) return;
     siteMenu.open = false;
+    menuPanel?.classList.remove('swipe-enter-left', 'swipe-enter-right', 'swipe-exit-left', 'swipe-exit-right');
     setBackgroundInert(false);
     menuToggle?.focus();
   };
+  const closeMenu = direction => {
+    if (!siteMenu?.open) return;
+    if (direction === 'left' || direction === 'right') {
+      menuPanel?.classList.remove('swipe-enter-left', 'swipe-enter-right');
+      menuPanel?.classList.add(`swipe-exit-${direction}`);
+      clearTimeout(menuCloseTimer);
+      menuCloseTimer = setTimeout(finishMenuClose, 210);
+      return;
+    }
+    clearTimeout(menuCloseTimer);
+    finishMenuClose();
+  };
+  let closedSwipeStart = null;
+  document.addEventListener('touchstart', event => {
+    if (siteMenu?.open || !matchMedia('(max-width: 620px)').matches) return;
+    const touch = event.changedTouches[0];
+    const edge = Math.min(24, innerWidth * .06);
+    closedSwipeStart = touch.clientX <= edge ? { x: touch.clientX, y: touch.clientY, edge: 'left' }
+      : touch.clientX >= innerWidth - edge ? { x: touch.clientX, y: touch.clientY, edge: 'right' } : null;
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if (!closedSwipeStart || siteMenu?.open) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - closedSwipeStart.x;
+    const dy = touch.clientY - closedSwipeStart.y;
+    const opensFromEdge = closedSwipeStart.edge === 'left' ? dx > 72 : dx < -72;
+    const swipeEdge = closedSwipeStart.edge;
+    closedSwipeStart = null;
+    if (opensFromEdge && Math.abs(dy) < 64 && matchMedia('(max-width: 620px)').matches) {
+      menuPanel?.classList.remove('swipe-exit-left', 'swipe-exit-right', 'swipe-enter-left', 'swipe-enter-right');
+      menuPanel?.classList.add(swipeEdge === 'left' ? 'swipe-enter-left' : 'swipe-enter-right');
+      siteMenu.open = true;
+    }
+  }, { passive: true });
+  let openSwipeStart = null;
+  menuPanel?.addEventListener('touchstart', event => {
+    if (!siteMenu?.open) return;
+    const touch = event.changedTouches[0];
+    openSwipeStart = { x: touch.clientX, y: touch.clientY };
+  }, { passive: true });
+  menuPanel?.addEventListener('touchend', event => {
+    if (!siteMenu?.open || !openSwipeStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - openSwipeStart.x;
+    const dy = touch.clientY - openSwipeStart.y;
+    openSwipeStart = null;
+    if (Math.abs(dx) > 96 && Math.abs(dx) > Math.abs(dy) * 1.3) closeMenu(dx < 0 ? 'left' : 'right');
+  }, { passive: true });
   menuClose?.addEventListener('click', closeMenu);
   siteMenu?.addEventListener('toggle', () => {
     if (siteMenu.open) {
@@ -481,10 +582,7 @@
           if (countNode) countNode.textContent = String(count);
         }
         for (const button of c.topics) {
-          const count = posts.filter(post => {
-            if (state.year && !post.date.startsWith(`${state.year}-`)) return false;
-            return (post.categories || []).some(category => category.slug === button.value);
-          }).length;
+          const count = window.archiveFacetCounts.countTopicFacet(posts, state, button.value);
           const countNode = button.querySelector('[data-filter-count]');
           if (countNode) countNode.textContent = String(count);
         }
@@ -518,9 +616,11 @@
 
     const card = (post, baseUrl) => {
       const item = make('li', 'post-card');
+      const article = make('article', 'post-card-article');
+      article.setAttribute('aria-label', post.title);
       const link = make('a', 'post-card-link interactive-card');
       link.href = post.link;
-      const banner = make('div', 'post-card-banner');
+      const banner = make('figure', 'post-card-banner');
       if (post.cover) {
         const image = make('img', 'post-card-cover');
         image.src = post.cover.startsWith('/assets/') ? `${baseUrl}${post.cover}` : post.cover;
@@ -532,7 +632,7 @@
         banner.append(make('span', 'post-card-image-placeholder'));
       }
       const copy = make('div', 'post-card-copy');
-      const top = make('div', 'post-card-top');
+      const top = make('p', 'post-card-top');
       const time = make('time');
       time.className = 'supplementary-info';
       time.dateTime = post.date;
@@ -540,11 +640,13 @@
       top.append(time);
       copy.append(top, make('p', 'card-title', post.title));
       if (post.digest) copy.append(make('p', 'post-card-digest', post.digest));
-      const tags = make('div', 'card-categories');
-      for (const category of post.categories || []) tags.append(make('span', 'category-tag', category.label));
-      copy.append(tags);
+      const tags = make('ul', 'card-categories');
+      tags.setAttribute('aria-label', '标签');
+      for (const category of post.categories || []) tags.append(make('li', 'category-tag', category.label));
+      if (tags.children.length) copy.append(tags);
       link.append(banner, copy);
-      item.append(link);
+      article.append(link);
+      item.append(article);
       return item;
     };
 
@@ -587,7 +689,11 @@
           option.setAttribute('aria-selected', 'false');
           const title = make('span', 'archive-search-title', post.title);
           const meta = make('span', 'archive-search-meta');
-          if (post.date) meta.append(make('span', 'archive-search-date', formatDate(post.date)));
+          if (post.date) {
+            const date = make('time', 'archive-search-date', formatDate(post.date));
+            date.dateTime = post.date;
+            meta.append(date);
+          }
           for (const category of post.categories || []) meta.append(make('span', 'category-tag archive-search-tag', category.label));
           option.append(title, meta);
           searchResults.append(option);
@@ -721,7 +827,7 @@
         const topicButton = target?.closest('[data-filter-topic]');
         const matchButton = target?.closest('[data-filter-match]');
         if (!yearButton && !topicButton && !matchButton) return;
-        if (yearButton) state.year = yearButton.value;
+        if (yearButton) state.year = state.year === yearButton.value ? '' : yearButton.value;
         if (matchButton) state.match = state.match === 'any' ? 'all' : 'any';
         if (topicButton) {
           state.topics = state.topics.includes(topicButton.value)
@@ -731,8 +837,15 @@
         state.page = 1;
         apply(true);
       });
-      form.querySelector('[data-filter-reset]')?.addEventListener('click', () => {
-        state = { year: '', sort: 'newest', match: 'any', topics: [], page: 1 };
+      form.querySelector('[data-filter-reset-year]')?.addEventListener('click', () => {
+        state.year = '';
+        state.page = 1;
+        apply(true);
+      });
+      form.querySelector('[data-filter-reset-topics]')?.addEventListener('click', () => {
+        state.topics = [];
+        state.match = 'any';
+        state.page = 1;
         apply(true);
       });
     });
@@ -903,23 +1016,96 @@
       setScale(scale + (event.deltaY < 0 ? .2 : -.2));
     }, { passive: false });
   }
-  if (!article || !progress) return;
-  const headings = [...article.querySelectorAll('h1[id], h2[id]')];
+  const tocArticle = article || document.querySelector('main .prose');
+  const headings = tocArticle ? [...tocArticle.querySelectorAll('h1[id], h2[id]')] : [];
   const links = [...document.querySelectorAll('.toc a')];
+  const expanders = [...document.querySelectorAll('.toc [data-toc-expander]')];
+  const setExpanded = (button, expanded) => {
+    button.setAttribute('aria-expanded', String(expanded));
+    button.closest('li')?.classList.toggle('is-expanded', expanded);
+    const label = expanded ? button.dataset.labelCollapse : button.dataset.labelExpand;
+    if (label) {
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+  };
+  expanders.forEach(button => button.addEventListener('click', () => {
+    const expanded = button.getAttribute('aria-expanded') !== 'true';
+    expanders.forEach(other => setExpanded(other, other === button && expanded));
+  }));
+  if (!links.length || !headings.length) return;
+  const headingById = new Map(headings.map(heading => [heading.id, heading]));
   let queued = false;
+  let programmaticScrollY = null;
+  const setActive = active => {
+    let activeChapterId = null;
+    links.forEach(link => {
+      let id = '';
+      try { id = decodeURIComponent(link.hash.slice(1)); } catch {}
+      const isActive = id === active;
+      link.classList.toggle('active', isActive);
+      if (isActive) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+      if (isActive) {
+        const chapter = link.classList.contains('toc-chapter')
+          ? link
+          : link.closest('ul')?.parentElement?.querySelector(':scope > .toc-parent-row > .toc-chapter');
+        activeChapterId = chapter?.hash.slice(1) || null;
+      }
+    });
+    expanders.forEach(button => {
+      const chapter = button.closest('li')?.querySelector(':scope > .toc-parent-row > .toc-chapter');
+      setExpanded(button, Boolean(activeChapterId && chapter?.hash.slice(1) === activeChapterId));
+    });
+  };
+  const flashHeading = heading => {
+    heading.classList.remove('toc-target-flash');
+    void heading.offsetWidth;
+    heading.classList.add('toc-target-flash');
+    heading.addEventListener('animationend', () => heading.classList.remove('toc-target-flash'), { once: true });
+  };
   const update = () => {
     queued = false;
-    const box = article.getBoundingClientRect();
-    const range = Math.max(1, box.height - innerHeight);
-    progress.style.transform = `scaleX(${Math.max(0, Math.min(1, -box.top / range))})`;
+    if (programmaticScrollY !== null && Math.abs(scrollY - programmaticScrollY) <= 1) return;
+    programmaticScrollY = null;
+    if (progress && tocArticle) {
+      const box = tocArticle.getBoundingClientRect();
+      const range = Math.max(1, box.height - innerHeight);
+      progress.style.transform = `scaleX(${Math.max(0, Math.min(1, -box.top / range))})`;
+    }
+    const activationLine = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
     let active = headings[0]?.id;
     for (const heading of headings) {
-      if (heading.getBoundingClientRect().top > 110) break;
+      if (heading.getBoundingClientRect().top > activationLine) break;
       active = heading.id;
     }
-    links.forEach(link => link.classList.toggle('active', link.hash.slice(1) === active));
+    const documentElement = document.documentElement;
+    if (scrollY + innerHeight >= documentElement.scrollHeight - 2) active = headings.at(-1)?.id || active;
+    setActive(active);
   };
+  links.forEach(link => link.addEventListener('click', event => {
+    let id;
+    try { id = decodeURIComponent(link.hash.slice(1)); } catch { return; }
+    const heading = headingById.get(id);
+    if (!heading) return;
+    event.preventDefault();
+    const activationLine = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 72;
+    const top = Math.max(0, heading.getBoundingClientRect().top + scrollY - activationLine);
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo({ top, behavior: 'instant' });
+    root.style.scrollBehavior = previousBehavior;
+    programmaticScrollY = scrollY;
+    history.pushState(null, '', link.hash);
+    setActive(id);
+    flashHeading(heading);
+  }));
   addEventListener('scroll', () => {
+    if (programmaticScrollY !== null) {
+      if (Math.abs(scrollY - programmaticScrollY) <= 1) return;
+      programmaticScrollY = null;
+    }
     if (!queued) {
       queued = true;
       requestAnimationFrame(update);

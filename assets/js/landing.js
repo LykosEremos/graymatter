@@ -1,4 +1,22 @@
 (() => {
+  const themeToggle = document.querySelector('[data-landing-theme-toggle]');
+  const setTheme = theme => {
+    document.documentElement.dataset.landingTheme = theme;
+    if (!themeToggle) return;
+    const next = theme === 'dark' ? 'light' : 'dark';
+    const label = next === 'dark' ? '夜间' : '日间';
+    themeToggle.setAttribute('aria-checked', String(theme === 'dark'));
+    themeToggle.title = `当前：${theme === 'dark' ? '夜间' : '日间'}，切换到${label}`;
+  };
+  if (themeToggle) {
+    setTheme(document.documentElement.dataset.landingTheme || 'light');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.landingTheme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      try { localStorage.setItem('landing-theme', next); } catch (_) {}
+    });
+  }
+
   const map = document.querySelector('[data-landing-map]');
   if (!map) return;
 
