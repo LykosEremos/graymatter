@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try { document.documentElement.dataset.landingTheme = localStorage.getItem('landing-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch (_) { document.documentElement.dataset.landingTheme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }</script>
-  <meta name="theme-color" content="#f8f9fb">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <script>(function(){var root=document.documentElement,theme;try{theme=localStorage.getItem('site-theme')||localStorage.getItem('landing-theme')}catch(e){}if(theme!=='dark'&&theme!=='light')theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';root.dataset.theme=theme;root.dataset.landingTheme=theme;var meta=document.querySelector('[data-theme-color]');if(meta)meta.content=theme==='dark'?'#11161d':'#ffffff'})();</script>
   
   
   <meta name="description" content="灰质是 LykosEremos 的个人博客。">
@@ -22,10 +22,10 @@
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.3.1/files/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.1/files/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=e3b477b316c7">
-  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=2bd33e8f3227">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=301991a8bd0b">
   <script src="/graymatter/assets/js/archive-facets.js?v=eeebe12f48b3" defer></script>
-  <script src="/graymatter/assets/js/site.js?v=e8a8a690f21d" defer></script>
-  <script src="/graymatter/assets/js/landing.js?v=c14ba50424fc" defer></script>
+  <script src="/graymatter/assets/js/site.js?v=0946b9983f07" defer></script>
+  <script src="/graymatter/assets/js/landing.js?v=142d0b0115a5" defer></script>
   
 </head>
 <body id="top" class="landing-page">
@@ -52,10 +52,7 @@
     </ul>
   </section>
   
-  <button class="landing-motion-toggle" type="button" aria-pressed="false" data-landing-motion-toggle aria-label="启用设备倾斜视差" title="启用设备倾斜视差">
-    <span class="ui-icon" style="--icon: url('/graymatter/assets/icons/device-tilt.svg')" aria-hidden="true"></span>
-  </button>
-  <button class="landing-theme-toggle" type="button" role="switch" aria-checked="false" data-landing-theme-toggle aria-label="昼夜主题" title="切换昼夜主题">
+  <button class="landing-theme-toggle" type="button" role="switch" aria-checked="false" data-theme-toggle data-landing-theme-toggle aria-label="昼夜主题" title="切换昼夜主题">
     <span class="landing-theme-choice" aria-hidden="true"><span class="landing-theme-indicator"></span><span class="landing-theme-icon landing-theme-sun"></span><span class="landing-theme-icon landing-theme-moon"></span></span>
   </button>
 </main>

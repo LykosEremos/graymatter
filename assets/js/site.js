@@ -1,4 +1,30 @@
 (() => {
+  const root = document.documentElement;
+  const themeToggles = [...document.querySelectorAll('[data-theme-toggle]')];
+  const themeColor = document.querySelector('[data-theme-color]');
+  const setTheme = (theme, persist = false) => {
+    const dark = theme === 'dark';
+    root.dataset.theme = dark ? 'dark' : 'light';
+    root.dataset.landingTheme = dark ? 'dark' : 'light';
+    themeToggles.forEach(toggle => {
+      toggle.setAttribute('aria-checked', String(dark));
+      toggle.title = dark ? '当前：夜间，切换到日间' : '当前：日间，切换到夜间';
+      const label = toggle.querySelector('[data-theme-label]');
+      if (label) label.textContent = dark ? '夜间' : '日间';
+    });
+    if (themeColor) themeColor.content = dark ? '#11161d' : '#ffffff';
+    if (persist) {
+      try {
+        localStorage.setItem('site-theme', dark ? 'dark' : 'light');
+        localStorage.setItem('landing-theme', dark ? 'dark' : 'light');
+      } catch (_) {}
+    }
+  };
+  setTheme(root.dataset.theme || 'light');
+  themeToggles.forEach(toggle => toggle.addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true);
+  }));
+
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   addEventListener('pageshow', () => {
     if (!location.hash) window.scrollTo(0, 0);
@@ -487,16 +513,69 @@
     }, { passive: true });
   }
 
-  const pageRail = document.querySelector('.page-layout > .page-rail');
+  const pageRail = document.querySelector('.page-layout > .page-rail, .reading-layout > .page-rail');
   const menuContext = document.querySelector('.menu-context');
-  if (pageRail && menuContext) {
-    const layout = pageRail.parentElement;
-    const moveRail = () => {
-      if (matchMedia('(max-width: 620px)').matches) menuContext.append(pageRail);
-      else layout.append(pageRail);
+  const mobileSiteMap = document.querySelector('.mobile-site-map');
+  const sidebarContent = pageRail?.querySelector('.listing-filters')
+    ? pageRail
+    : pageRail?.querySelector('.post-sidebar-toc, .page-toc-section');
+  if (sidebarContent && menuContext && mobileSiteMap) {
+    const originalParent = sidebarContent.parentElement;
+    const originalNextSibling = sidebarContent.nextSibling;
+    const sidebarTitle = sidebarContent === pageRail ? Object.assign(document.createElement('h2'), {
+      className: 'mobile-toc-title mobile-context-title',
+      textContent: pageRail.getAttribute('aria-label') || '本页侧栏',
+    }) : null;
+    const moveSidebarContent = () => {
+      if (matchMedia('(max-width: 620px)').matches) {
+        if (sidebarTitle) menuContext.append(sidebarTitle);
+        menuContext.append(sidebarContent);
+        mobileSiteMap.classList.add('mobile-site-map-has-context');
+        mobileSiteMap.classList.remove('mobile-site-map-primary');
+      } else {
+        sidebarTitle?.remove();
+        originalParent.insertBefore(sidebarContent, originalNextSibling);
+        mobileSiteMap.classList.remove('mobile-site-map-has-context');
+        mobileSiteMap.classList.add('mobile-site-map-primary');
+      }
     };
-    moveRail();
-    matchMedia('(max-width: 620px)').addEventListener('change', moveRail);
+    moveSidebarContent();
+    matchMedia('(max-width: 620px)').addEventListener('change', moveSidebarContent);
+  } else if (menuContext && mobileSiteMap) {
+    const siteMapTitle = mobileSiteMap.querySelector('.mobile-site-map-title');
+    const siteMapNav = mobileSiteMap.querySelector('.nav-links');
+    if (siteMapTitle && siteMapNav) {
+      const siteMapList = document.createElement('ul');
+      const normalizePath = path => path.replace(/\/index\.html$/, '/').replace(/\/{2,}/g, '/').replace(/\/$/, '') || '/';
+      const currentPath = normalizePath(location.pathname);
+      [...siteMapNav.querySelectorAll('a')].forEach(sourceLink => {
+        const item = document.createElement('li');
+        const row = document.createElement('div');
+        const link = document.createElement('a');
+        const label = document.createElement('span');
+        row.className = 'toc-parent-row';
+        link.className = 'toc-chapter';
+        link.href = sourceLink.href;
+        link.title = sourceLink.title;
+        link.setAttribute('aria-label', sourceLink.getAttribute('aria-label') || sourceLink.textContent.trim());
+        label.textContent = sourceLink.textContent.trim();
+        link.append(label);
+        if (normalizePath(new URL(sourceLink.href).pathname) === currentPath) {
+          link.classList.add('active');
+          link.setAttribute('aria-current', 'page');
+        }
+        row.append(link);
+        item.append(row);
+        siteMapList.append(item);
+      });
+      siteMapNav.className = 'toc site-map-toc';
+      siteMapNav.replaceChildren(siteMapList);
+      siteMapTitle.classList.add('sidebar-title');
+      menuContext.classList.add('menu-context-site-map', 'sidebar-section', 'page-toc-section');
+      menuContext.classList.add('menu-context-site-map');
+      menuContext.append(siteMapTitle, siteMapNav);
+      mobileSiteMap.classList.add('mobile-site-map-close-only');
+    }
   }
 
   const forms = [...document.querySelectorAll('[data-listing-filters]')];
@@ -1018,8 +1097,8 @@
   }
   const tocArticle = article || document.querySelector('main .prose');
   const headings = tocArticle ? [...tocArticle.querySelectorAll('h1[id], h2[id]')] : [];
-  const links = [...document.querySelectorAll('.toc a')];
-  const expanders = [...document.querySelectorAll('.toc [data-toc-expander]')];
+  const links = [...document.querySelectorAll('.toc:not(.site-map-toc) a')];
+  const expanders = [...document.querySelectorAll('.toc:not(.site-map-toc) [data-toc-expander]')];
   const setExpanded = (button, expanded) => {
     button.setAttribute('aria-expanded', String(expanded));
     button.closest('li')?.classList.toggle('is-expanded', expanded);

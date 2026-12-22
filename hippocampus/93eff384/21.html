@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
-  <meta name="theme-color" content="#f8f9fb">
+  <meta name="theme-color" content="#ffffff" data-theme-color>
+  <script>(function(){var root=document.documentElement,theme;try{theme=localStorage.getItem('site-theme')||localStorage.getItem('landing-theme')}catch(e){}if(theme!=='dark'&&theme!=='light')theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';root.dataset.theme=theme;root.dataset.landingTheme=theme;var meta=document.querySelector('[data-theme-color]');if(meta)meta.content=theme==='dark'?'#11161d':'#ffffff'})();</script>
   
   
   <meta name="description" content="本篇发生于2011年10月黄金周 第一天，厦门 坐车前往机场 9号登机口 机场玩起了太鼓の达人 登机，飞行了一段时间后 南中国海上空 小岛，看起来是不错的度假胜地 月形的珊瑚礁岛 中南半岛南部 看到陆…">
@@ -22,9 +22,9 @@
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/jost@5.3.1/files/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/lora@5.3.1/files/lora-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/graymatter/assets/css/fonts.css?v=e3b477b316c7">
-  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=2bd33e8f3227">
+  <link rel="stylesheet" href="/graymatter/assets/css/base.css?v=301991a8bd0b">
   <script src="/graymatter/assets/js/archive-facets.js?v=eeebe12f48b3" defer></script>
-  <script src="/graymatter/assets/js/site.js?v=e8a8a690f21d" defer></script>
+  <script src="/graymatter/assets/js/site.js?v=0946b9983f07" defer></script>
   
   
   <script type="text/x-mathjax-config">
@@ -52,44 +52,10 @@
     <details class="site-menu">
       <summary class="menu-toggle" aria-label="打开或关闭导航"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span><span class="menu-label">导航</span></summary>
       <div class="menu-panel" role="dialog" aria-modal="true" aria-label="移动导航">
-        
-        <section class="mobile-post-tools" aria-labelledby="mobile-post-toc-title">
-          <h2 class="mobile-toc-title" id="mobile-post-toc-title">文章目录</h2>
-          
-<nav class="toc" aria-label="文章目录">
-  <ul>
-    
-    <li>
-      <div class="toc-parent-row">
-        <a class="toc-chapter" href="/graymatter/hippocampus/93eff384/index.html#93eff384-h1-1">新加坡</a>
-        
-      </div>
-      
-    </li>
-    
-    <li>
-      <div class="toc-parent-row">
-        <a class="toc-chapter" href="/graymatter/hippocampus/93eff384/3.html#93eff384-h1-2">裕廊飞禽公园</a>
-        
-      </div>
-      
-    </li>
-    
-    <li>
-      <div class="toc-parent-row">
-        <a class="toc-chapter" href="/graymatter/hippocampus/93eff384/23.html#93eff384-h1-3">圣淘沙岛</a>
-        
-      </div>
-      
-    </li>
-    
-  </ul>
-</nav>
-        </section>
-        
-        <section class="mobile-site-map">
+        <section class="menu-context" aria-label="本页侧栏内容"></section>
+        <section class="mobile-site-map" aria-labelledby="mobile-site-map-title">
           <button class="menu-close" type="button" aria-label="关闭导航"><span class="ui-icon" style="--icon: url('/graymatter/assets/icons/close.svg')" aria-hidden="true"></span><span>关闭</span></button>
-          
+          <h2 class="mobile-toc-title mobile-site-map-title" id="mobile-site-map-title">站点导航</h2>
           <nav class="nav-links" aria-label="站点导航">
             
 <a href="/graymatter/hippocampus/" title="文章索引" aria-label="海马体：文章索引"><span class="nav-label">海马体</span></a>
@@ -113,7 +79,7 @@
     
     <aside class="page-rail" aria-label="文章信息与目录">
       <section class="sidebar-section post-sidebar-toc" aria-labelledby="post-toc-title">
-        <h2 class="sidebar-title" id="post-toc-title">本篇目录</h2>
+        <h2 class="sidebar-title mobile-toc-title" id="post-toc-title">本篇目录</h2>
         
 <nav class="toc" aria-label="文章目录">
   <ul>
@@ -375,6 +341,7 @@
       <nav class="footer-links" aria-label="GitHub 链接">
         <a class="footer-github icon-text" href="https://github.com/LykosEremos" target="_blank" rel="noopener noreferrer"><img src="/graymatter/assets/icons/github.svg" width="16" height="16" alt=""><span>GitHub <span class="footer-handle">/ LykosEremos</span></span></a>
         <a href="https://github.com/LykosEremos/graymatter" target="_blank" rel="noopener noreferrer">站点仓库</a>
+        <button class="footer-theme-toggle" type="button" role="switch" aria-checked="false" data-theme-toggle aria-label="网站深色模式" title="切换到深色模式"><span class="ui-icon theme-toggle-sun" aria-hidden="true"></span><span class="ui-icon theme-toggle-moon" aria-hidden="true"></span><span data-theme-label>日间</span></button>
       </nav>
       <small class="footer-copyright">© 2010–2026 灰质</small>
     </div>
@@ -389,7 +356,7 @@
       </div>
       <div>
         <dt>Myelinated</dt>
-        <dd><time datetime="2026-12-22T03:36:45+00:00" title="生成于 2026-12-22T03:36:45+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
+        <dd><time datetime="2026-12-22T06:13:19+00:00" title="生成于 2026-12-22T06:13:19+00:00（UTC）" data-myelinated-at>2026-12-22</time></dd>
       </div>
     </dl>
   </div>
