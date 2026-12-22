@@ -813,11 +813,11 @@
       syncControls(state);
       render(posts, state);
       if (updateUrl) setUrl(state);
+      if (updateUrl) window.scrollTo(0, 0);
     };
     const changePage = page => {
       state.page = page;
       apply(true);
-      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     forms.forEach(form => {
