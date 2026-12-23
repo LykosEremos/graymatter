@@ -6400,6 +6400,17 @@
   font-style: normal;
   font-weight: 250 900;
   font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d4d_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d4d_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d4d_32.woff2') format('woff2');
+  unicode-range: U+7D4D-7D6D;
+}
+
+@font-face {
+  font-family: 'Source Han Sans SC VF';
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: block;
   src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d6d_32.woff2') format('woff2'),
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d6d_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_7d6d_32.woff2') format('woff2');
@@ -7236,6 +7247,17 @@
   font-style: normal;
   font-weight: 250 900;
   font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a5b_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a5b_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a5b_32.woff2') format('woff2');
+  unicode-range: U+8A5B-8A7B;
+}
+
+@font-face {
+  font-family: 'Source Han Sans SC VF';
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: block;
   src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a7b_32.woff2') format('woff2'),
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a7b_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8a7b_32.woff2') format('woff2');
@@ -7339,6 +7361,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8c97_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8c97_32.woff2') format('woff2');
   unicode-range: U+8C97-8CB7;
+}
+
+@font-face {
+  font-family: 'Source Han Sans SC VF';
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8cd7_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8cd7_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8cd7_32.woff2') format('woff2');
+  unicode-range: U+8CD7-8CF7;
 }
 
 @font-face {
@@ -7460,6 +7493,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8eba_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8eba_32.woff2') format('woff2');
   unicode-range: U+8EBA,U+8EBB-8EDB;
+}
+
+@font-face {
+  font-family: 'Source Han Sans SC VF';
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8f1b_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8f1b_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_8f1b_32.woff2') format('woff2');
+  unicode-range: U+8F1B-8F3B;
 }
 
 @font-face {
@@ -8219,6 +8263,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_9dac_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_9dac_32.woff2') format('woff2');
   unicode-range: U+9DAC-9DCC;
+}
+
+@font-face {
+  font-family: 'Source Han Sans SC VF';
+  font-style: normal;
+  font-weight: 250 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_9dcc_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_9dcc_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_9dcc_32.woff2') format('woff2');
+  unicode-range: U+9DCC-9DEC;
 }
 
 @font-face {
@@ -12846,10 +12901,54 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a02_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a02_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a02_32.woff2') format('woff2');
+  unicode-range: U+8A02-8A22;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a42_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a42_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a42_32.woff2') format('woff2');
+  unicode-range: U+8A42-8A62;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a62_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a62_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a62_32.woff2') format('woff2');
+  unicode-range: U+8A62-8A82;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
   src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a82_32.woff2') format('woff2'),
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a82_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8a82_32.woff2') format('woff2');
   unicode-range: U+8A82-8A89,U+8A8B-8A93,U+8A94-8AA5;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8aa5_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8aa5_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8aa5_32.woff2') format('woff2');
+  unicode-range: U+8AA5-8AC5;
 }
 
 @font-face {
@@ -12938,6 +13037,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8c7d_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8c7d_32.woff2') format('woff2');
   unicode-range: U+8C7D-8C8C,U+8C8D-8C9E;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8cde_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8cde_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8cde_32.woff2') format('woff2');
+  unicode-range: U+8CDE-8CFE;
 }
 
 @font-face {
@@ -13059,6 +13169,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8e9d_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8e9d_32.woff2') format('woff2');
   unicode-range: U+8E9D-8EAB,U+8EAD-8EAF,U+8EB0-8EB2,U+8EB3-8EBA,U+8EBB-8EC2;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8f22_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8f22_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_8f22_32.woff2') format('woff2');
+  unicode-range: U+8F22-8F42;
 }
 
 @font-face {
@@ -13495,6 +13616,17 @@
   font-style: normal;
   font-weight: 200 900;
   font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_97f2_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_97f2_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_97f2_32.woff2') format('woff2');
+  unicode-range: U+97F2,U+97F4,U+97F6-9814;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
   src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9874_32.woff2') format('woff2'),
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9874_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9874_32.woff2') format('woff2');
@@ -13543,6 +13675,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9914_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9914_32.woff2') format('woff2');
   unicode-range: U+9914-9934;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9934_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9934_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9934_32.woff2') format('woff2');
+  unicode-range: U+9934-9954;
 }
 
 @font-face {
@@ -13840,6 +13983,17 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9db3_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9db3_32.woff2') format('woff2');
   unicode-range: U+9DB3-9DD3;
+}
+
+@font-face {
+  font-family: 'Source Han Serif SC VF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: block;
+  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9dd3_32.woff2') format('woff2'),
+    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9dd3_32.woff2') format('woff2'),
+    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_9dd3_32.woff2') format('woff2');
+  unicode-range: U+9DD3-9DF3;
 }
 
 @font-face {
