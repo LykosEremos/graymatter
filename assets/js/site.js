@@ -37,6 +37,24 @@
     requestAnimationFrame(() => requestAnimationFrame(scrollToTop));
   });
 
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target instanceof Element ? event.target : event.target?.parentElement;
+    const link = target?.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download')) return;
+    const destination = new URL(link.href, location.href);
+    if (destination.origin !== location.origin || destination.hash) return;
+    history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, true);
+
+  document.addEventListener('change', event => {
+    const select = event.target;
+    if (!(select instanceof HTMLSelectElement) || !select.matches('.page-jump') || !select.value) return;
+    history.scrollRestoration = 'manual';
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, true);
+
   const formatDate = value => {
     const match = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})/);
     return match ? `${match[1]}-${match[2]}-${match[3]}` : (value || '');
@@ -171,7 +189,7 @@
             meta.append(time);
           }
           if (observation.place_guess) {
-            if (meta.childNodes.length) meta.append(' 路 ');
+            if (meta.childNodes.length) meta.append(' \u00b7 ');
             meta.append(observation.place_guess);
           }
           if (meta.childNodes.length) details.append(meta);
@@ -293,7 +311,7 @@
         providerLink.target = '_blank';
         providerLink.rel = 'noopener noreferrer';
         providerLink.textContent = 'OpenFreeMap';
-        attributionText.append(providerLink, document.createTextNode(' 漏 OpenMapTiles 路 '));
+        attributionText.append(providerLink, document.createTextNode(' \u00a9 OpenMapTiles \u00b7 '));
         const osmLink = document.createElement('a');
         osmLink.href = 'https://www.openstreetmap.org/copyright';
         osmLink.target = '_blank';
@@ -668,7 +686,7 @@
         c.matches.forEach(button => {
           const isAny = state.match === 'any';
           button.value = state.match;
-          button.textContent = isAny ? 'OR' : 'AND';
+          button.dataset.matchMode = isAny ? 'any' : 'all';
           const description = isAny ? '\u4e3b\u9898\u5339\u914d\uff1a\u4efb\u4e00\uff08OR\uff09' : '\u4e3b\u9898\u5339\u914d\uff1a\u5168\u90e8\uff08AND\uff09';
           button.setAttribute('aria-pressed', String(!isAny));
           button.setAttribute('aria-label', description);
