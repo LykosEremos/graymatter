@@ -1050,7 +1050,7 @@
           const tagNames = controls(forms[0]).tags
             .filter(button => selected.has(button.value))
             .map(button => button.childNodes[0]?.textContent.trim() || button.textContent.trim());
-          const rule = state.match === 'all' ? '鍏ㄩ儴婊¤冻' : '浠讳竴婊¤冻';
+          const rule = state.match === 'all' ? '\u5168\u90e8\u6ee1\u8db3' : '\u4efb\u4e00\u6ee1\u8db3';
           conditions.push(`Tags ${tagNames.join(', ')} (${rule})`);
         }
         const message = conditions.length

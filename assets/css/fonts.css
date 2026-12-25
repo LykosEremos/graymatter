@@ -3221,17 +3221,6 @@
   font-style: normal;
   font-weight: 250 900;
   font-display: block;
-  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_3125_32.woff2') format('woff2'),
-    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_3125_32.woff2') format('woff2'),
-    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_3125_32.woff2') format('woff2');
-  unicode-range: U+3125-3130,U+3131-3146;
-}
-
-@font-face {
-  font-family: 'Source Han Sans SC VF';
-  font-style: normal;
-  font-weight: 250 900;
-  font-display: block;
   src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_44d8_32.woff2') format('woff2'),
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_44d8_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_44d8_32.woff2') format('woff2');
@@ -3467,17 +3456,6 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_50f9_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_50f9_32.woff2') format('woff2');
   unicode-range: U+50F9-50FB,U+50FC-5112,U+5113-511B;
-}
-
-@font-face {
-  font-family: 'Source Han Sans SC VF';
-  font-style: normal;
-  font-weight: 250 900;
-  font-display: block;
-  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_511b_32.woff2') format('woff2'),
-    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_511b_32.woff2') format('woff2'),
-    url('https://unpkg.com/cn-fontsource-source-han-sans-sc-vf@1.0.10/L3_511b_32.woff2') format('woff2');
-  unicode-range: U+511B-5121,U+5122-513C;
 }
 
 @font-face {
@@ -8857,17 +8835,6 @@
     url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_30e8_32.woff2') format('woff2'),
     url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_30e8_32.woff2') format('woff2');
   unicode-range: U+30E8-3100,U+3103,U+3105-310C;
-}
-
-@font-face {
-  font-family: 'Source Han Serif SC VF';
-  font-style: normal;
-  font-weight: 200 900;
-  font-display: block;
-  src: url('https://cdn.jsdelivr.net/npm/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_310c_32.woff2') format('woff2'),
-    url('https://mirrors.sustech.edu.cn/unpkg/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_310c_32.woff2') format('woff2'),
-    url('https://unpkg.com/cn-fontsource-source-han-serif-sc-vf@1.0.9/L3_310c_32.woff2') format('woff2');
-  unicode-range: U+310C-312C;
 }
 
 @font-face {
